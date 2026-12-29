@@ -1,0 +1,17 @@
+{
+  "name": "vika-expo-leads",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Expo Leads: trade-show lead capture desk with an SLA countdown and a multilingual follow-up review queue.",
+  "scripts": {
+    "sync-content": "node scripts/sync-content.mjs",
+    "app:check": "pnpm --dir content/vika-expo-leads-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

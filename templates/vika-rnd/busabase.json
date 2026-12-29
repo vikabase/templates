@@ -1,0 +1,86 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-rnd",
+  "displayName": {
+    "en": "R&D Projects",
+    "zh-CN": "研发项目管理"
+  },
+  "description": {
+    "en": "Products, projects, tasks, changelog and delivery acceptance that coding agents keep current, closed every week by an agent-written R&D report.",
+    "zh-CN": "产品、项目、任务、变更记录和交付验收由 coding agent 随手维护，每周由 Agent 写一份研发周报闭环。"
+  },
+  "version": "0.2.2",
+  "license": "MIT",
+  "tags": [
+    "engineering",
+    "project-management",
+    "changelog",
+    "acceptance",
+    "weekly-report",
+    "risk:gated-write"
+  ],
+  "template": {
+    "category": "platform",
+    "schemaVersion": 1,
+    "airapp": "vika-rnd-app",
+    "tags": [
+      "engineering",
+      "coding-agents",
+      "changelog",
+      "acceptance",
+      "weekly-report",
+      "multi-product"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/board.webp",
+      "assets/screenshots/acceptance.webp",
+      "assets/screenshots/weekly-report.webp"
+    ],
+    "video": "assets/recordings/vika-rnd-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/board-zh-CN.webp",
+          "assets/screenshots/acceptance-zh-CN.webp",
+          "assets/screenshots/weekly-report-zh-CN.webp"
+        ],
+        "video": "assets/recordings/vika-rnd-intro.mp4",
+        "videos": [
+          {
+            "src": "assets/recordings/vika-rnd-intro.mp4",
+            "title": "Scenario introduction (English)",
+            "poster": "assets/screenshots/vika-rnd-intro-poster.jpg"
+          },
+          {
+            "src": "assets/recordings/vika-rnd-zh-CN.mp4",
+            "title": "Existing zh-CN demo"
+          }
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Write last week's R&D weekly report: what shipped in each product, what is in progress, the open needs, and the deliveries waiting for my acceptance.",
+      "Connect this code repository to the R&D desk, so every coding agent working here updates its task and logs a changelog row when it merges.",
+      "Package last week's merged changes into deliveries I can accept, with acceptance steps written from each task's criteria."
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-rnd-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-rnd-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-rnd.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

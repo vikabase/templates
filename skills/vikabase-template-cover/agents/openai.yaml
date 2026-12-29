@@ -1,0 +1,5 @@
+interface:
+  display_name: "VikaBase Template Cover"
+  short_description: "Generate consistent covers for VikaBase templates"
+  brand_color: "#0B7A75"
+  default_prompt: "Use $vikabase-template-cover to generate and register a cover for this VikaBase template."

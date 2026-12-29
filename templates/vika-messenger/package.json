@@ -1,0 +1,19 @@
+{
+  "name": "vika-messenger",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Messenger VikaBase Cloud skill and trusted connector sync/ingest/send scripts.",
+  "scripts": {
+    "sync": "node scripts/sync_messages.mjs",
+    "ingest": "node scripts/ingest_messages.mjs",
+    "send": "node scripts/send_outbox.mjs",
+    "app:check": "pnpm --dir content/vika-messenger-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

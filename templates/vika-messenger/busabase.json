@@ -1,0 +1,76 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-messenger",
+  "displayName": {
+    "en": "Vika Messenger",
+    "zh-CN": "Vika 聊天收件箱"
+  },
+  "description": {
+    "en": "Unified chat inbox: WhatsApp/Discord/Slack/Telegram accounts, conversations, messages, and a reply outbox",
+    "zh-CN": "统一聊天收件箱：WhatsApp/Discord/Slack/Telegram 账号、会话、消息，配合回复发件箱。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "comms",
+    "risk:gated-write",
+    "surface:busabase",
+    "surface:whatsapp",
+    "surface:discord",
+    "surface:slack",
+    "surface:telegram"
+  ],
+  "template": {
+    "category": "comms",
+    "schemaVersion": 1,
+    "airapp": "vika-messenger-app",
+    "tags": [
+      "comms",
+      "risk:gated-write",
+      "surface:busabase",
+      "surface:whatsapp",
+      "surface:discord",
+      "surface:slack",
+      "surface:telegram"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/accounts.webp",
+      "assets/screenshots/chat.webp",
+      "assets/screenshots/inbox.webp",
+      "assets/screenshots/outbox.webp",
+      "assets/screenshots/overview.webp"
+    ],
+    "video": "assets/recordings/vika-messenger-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/accounts-zh-CN.webp",
+          "assets/screenshots/chat-zh-CN.webp",
+          "assets/screenshots/inbox-zh-CN.webp",
+          "assets/screenshots/outbox-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Accounts and flag what needs my attention.",
+      "Show me the conversations waiting on a reply and draft responses in my style."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-messenger-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-messenger-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-messenger.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

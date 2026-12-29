@@ -1,0 +1,61 @@
+{
+  "name": "Settings",
+  "description": "Operator/brand/ESP profile, sending policy, list health, and the agent lock",
+  "position": 3,
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "Record ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "Name",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "payload",
+      "name": "Payload",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "Updated at",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "update-campaigns-profile",
+      "label": "Update the brand, ESP, or sending policy",
+      "body": "{target}\n\nRead the `vika-campaigns` skill in this folder and follow its workflow, then update the vika-campaigns-profile settings row with the operator/brand/from-identity/sending-policy details I give you. Never ask me to paste secret values into chat; only track boolean readiness for credentials."
+    },
+    {
+      "key": "check-setup-readiness",
+      "label": "Is the campaigns profile ready?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-campaigns` skill in this folder, then check the vika-campaigns-profile settings row and tell me what onboarding is still missing before real marketing work can start."
+    }
+  ]
+}

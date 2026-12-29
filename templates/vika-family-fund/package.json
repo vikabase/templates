@@ -1,0 +1,17 @@
+{
+  "name": "vika-family-fund",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Family Fund VikaBase Cloud skill and trusted CSV-ledger importer.",
+  "scripts": {
+    "import": "node scripts/import_csv.mjs",
+    "app:check": "pnpm --dir content/vika-family-fund-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

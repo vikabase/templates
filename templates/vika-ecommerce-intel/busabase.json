@@ -1,0 +1,68 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-ecommerce-intel",
+  "displayName": {
+    "en": "Vika E-commerce Intel",
+    "zh-CN": "Vika 电商情报"
+  },
+  "description": {
+    "en": "Daily industry-intelligence cockpit for e-commerce and cross-border sellers: source-backed signals, what each means for buyer intent, recommended sales and operating actions, and channel drafts (listing copy, ad angle, customer reply).",
+    "zh-CN": "面向电商与跨境卖家的每日行业情报驾驶舱：有出处的情报信号、买家意向解读、建议的销售与运营动作，以及渠道文案草稿（商品文案、广告角度、客户回复）。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "industry-intel",
+    "risk:gated-write",
+    "industry:ecommerce",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "industry-intel",
+    "schemaVersion": 1,
+    "airapp": "vika-ecommerce-intel-app",
+    "tags": [
+      "industry-intel",
+      "risk:gated-write",
+      "industry:ecommerce",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/actions.webp",
+      "assets/screenshots/drafts.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/signals.webp"
+    ],
+    "video": "assets/recordings/vika-ecommerce-intel-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/actions-zh-CN.webp",
+          "assets/screenshots/drafts-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/signals-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Signals and flag what needs my attention.",
+      "Turn today's strongest signals into actions and draft the listing copy for the best one."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-ecommerce-intel-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-ecommerce-intel-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-ecommerce-intel.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "vika-shop-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Vika Shop website: a VikaBase site app (Cloudflare Worker) that shows the Vika Product Hub catalog and takes order requests. vendor/worker.js is the deployed bundle of src/ (with vikabase-sdk inside).",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "build:sdk": "npm run build",
+    "build": "esbuild src/worker.js --bundle --format=esm --platform=neutral --outfile=vendor/worker.js",
+    "check": "node scripts/check.mjs",
+    "dev": "node scripts/preview.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,491 @@
+@layer app {
+  .desk-dialog {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    padding: 0;
+    width: 520px;
+    max-width: calc(100vw - 28px);
+    max-height: calc(100dvh - 48px);
+    overflow: auto;
+    box-shadow: var(--shadow-modal);
+  }
+  .desk-dialog::backdrop {
+    background: var(--scrim);
+  }
+  .desk-dialog header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .desk-dialog h2 {
+    font-size: var(--text-lg);
+    margin: 0;
+  }
+  .desk-dialog ol {
+    margin: 0;
+    padding: 22px 28px 22px 40px;
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+  .desk-dialog li + li {
+    margin-top: 16px;
+  }
+  .desk-dialog dl {
+    padding: 20px;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 16px;
+    font-size: var(--text-base);
+  }
+  .desk-dialog dt {
+    color: var(--muted);
+  }
+  .desk-dialog dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  :root {
+    --accent: #166a63;
+    --radius-md: 8px;
+    --radius-lg: 8px;
+    --text-3xl: 28px;
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  a,
+  input,
+  select {
+    font: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+  }
+
+  /* ── Shell ─────────────────────────────────────────────────────────── */
+  .shell {
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    gap: 22px;
+    min-width: 0;
+    overflow: auto;
+  }
+  .brand {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .subtle {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  .nav {
+    display: grid;
+    gap: 2px;
+  }
+  .nav a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 34px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-base);
+    transition: background var(--ease);
+  }
+  .nav a:hover {
+    background: var(--surface-soft);
+  }
+  .nav a svg {
+    flex: 0 0 auto;
+  }
+  .nav a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 650;
+  }
+  .nav a small {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .sidebar-bottom {
+    display: grid;
+    gap: 14px;
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .sidebar-tools {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .sidebar-tools select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--canvas);
+  }
+  .icon-button {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink-soft);
+    transition: background var(--ease);
+  }
+  .icon-button:hover {
+    background: var(--surface-soft);
+  }
+  input,
+  select {
+    height: 34px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 0 10px;
+    max-width: 100%;
+    font-size: var(--text-base);
+  }
+  .menu,
+  .scrim {
+    display: none;
+  }
+
+  /* ── Record views: one toolbar row over the full-bleed table ─────────── */
+  .ws-view {
+    background: var(--surface);
+  }
+  .ws-toolbar input {
+    width: 240px;
+  }
+  .ws-table .row-link {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .ws-table .row-link:hover {
+    color: var(--accent);
+  }
+  .ws-table .badge {
+    padding: 1px 8px 1px 7px;
+    font-size: var(--text-sm);
+  }
+  .list-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 16px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  .warning-banner {
+    margin: 0 20px 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--warning);
+    font-size: var(--text-sm);
+  }
+  .ws-overview .warning-banner {
+    margin: 0;
+  }
+  .empty {
+    padding: 40px 24px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .empty h2 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: var(--text-md);
+  }
+  .empty p {
+    margin: 0;
+  }
+
+  /* ── Detail (same markup in page, drawer and split) ──────────────────── */
+  .detail-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .detail-back {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: var(--text-base);
+  }
+  body.ws-detail-page .detail-back:not([hidden]) {
+    display: inline-flex;
+  }
+  .detail-body h2 {
+    margin: 0 0 10px;
+    font-size: var(--text-xl);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .detail-body .subtle {
+    margin-bottom: 4px;
+  }
+  .detail-body dl {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 12px 16px;
+    margin: 22px 0 0;
+    font-size: var(--text-base);
+  }
+  body.ws-detail-page .detail-body {
+    max-width: 880px;
+  }
+  .detail-body dt {
+    color: var(--muted);
+  }
+  .detail-body dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .attention-note {
+    border-left: 3px solid var(--warning);
+    padding: 10px 12px;
+    background: color-mix(in srgb, var(--warning) 7%, var(--surface));
+    font-size: var(--text-sm);
+    margin: 14px 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* ── Overview ─────────────────────────────────────────────────────── */
+  .page-hero h1 {
+    margin-bottom: 0;
+  }
+  .hero-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  .card-heading h2 {
+    margin: 0;
+    font-size: var(--text-md);
+  }
+  .card-link {
+    color: var(--accent);
+    font-size: var(--text-sm);
+  }
+  .overview-list {
+    border-top: 1px solid var(--line);
+  }
+  .overview-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+    transition: background var(--ease);
+  }
+  .overview-item:last-child {
+    border-bottom: 0;
+  }
+  .overview-item:hover {
+    background: var(--surface-hover);
+  }
+  .overview-item > div {
+    min-width: 0;
+  }
+  .overview-item strong {
+    display: block;
+    overflow: hidden;
+    font-size: var(--text-base);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overview-item p {
+    overflow: hidden;
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overview-item > span {
+    flex: 0 0 auto;
+    color: var(--accent);
+    font-size: var(--text-sm);
+  }
+  .footnote {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  /* ── Loading / error gate ─────────────────────────────────────────── */
+  .gate {
+    padding: 48px;
+    max-width: 720px;
+    margin: auto;
+  }
+  .gate h1 {
+    font-size: var(--text-xl);
+  }
+  .gate p {
+    overflow-wrap: anywhere;
+  }
+  .retry {
+    padding: 7px 12px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  @media (max-width: 1100px) {
+    .overview-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 980px) {
+    .shell {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+    .ws-toolbar input {
+      width: 180px;
+    }
+  }
+  /* Phones: off-canvas nav, every detail mode is a page with Back to list. */
+  @media (max-width: 720px) {
+    .shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sidebar {
+      display: none;
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 260px;
+      z-index: 20;
+    }
+    .shell.nav-open .sidebar {
+      display: flex;
+    }
+    .shell.nav-open .scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: var(--scrim);
+      z-index: 19;
+      border: 0;
+    }
+    .menu {
+      display: inline-grid;
+    }
+    .ws-toolbar input {
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
+    }
+    .ws-toolbar select {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 40%;
+    }
+    .page-hero {
+      align-items: flex-start;
+    }
+    .page-hero p {
+      font-size: var(--text-base);
+    }
+    .warning-banner {
+      margin: 0 14px 10px;
+    }
+    .detail-close,
+    .detail-expand {
+      display: none;
+    }
+    body.ws-detail-open .detail-back:not([hidden]) {
+      display: inline-flex;
+    }
+    .detail-body dl {
+      grid-template-columns: 110px minmax(0, 1fr);
+    }
+    .list-foot {
+      padding: 10px 14px;
+    }
+  }
+}
+
+/* Unlayered on purpose: base-ui's `ws-*` section is unlayered, so a layered
+ * override of it (or of its --ws-* tunables) would silently lose. */
+.ws-metrics strong {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .ws-actions {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+  }
+  .ws-overview .page-hero h1 {
+    margin-top: 0;
+    font-size: var(--text-xl);
+  }
+  /* A record on a phone is its own page; the list's search is not. */
+  body.ws-detail-open .ws-actions {
+    display: none;
+  }
+}

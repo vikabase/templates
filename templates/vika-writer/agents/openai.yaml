@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika Writer"
+  short_description: "Turn one source post into channel-ready drafts"
+  default_prompt: "Use $vika-writer to turn this blog post into Xiaohongshu, newsletter, LinkedIn, and short social drafts."

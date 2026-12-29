@@ -1,0 +1,85 @@
+{
+  "name": "Sources",
+  "description": "Feedback channels: email, Discord, Slack, X, app-store, survey, interview",
+  "agentPrompts": [
+    {
+      "key": "register-source",
+      "label": "Register a feedback channel",
+      "body": "{target}\n\nRead the `vika-feedback` skill in this folder and follow its workflow, then register the feedback source I describe — channel (email/discord/slack/x/appstore/survey/interview), name, and collection method. Name only the env var for any token; never write a secret value."
+    },
+    {
+      "key": "stale-sources",
+      "label": "Which sources are stale or need re-ingest?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-feedback` skill in this folder, then show me each source's last ingest time, item count, and status, and flag any that look stale."
+    }
+  ],
+  "position": 1,
+  "fields": [
+    {
+      "slug": "source-id",
+      "name": "Source ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "channel",
+      "name": "Channel",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "Name",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "collection",
+      "name": "Collection",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "secret-envs",
+      "name": "Secret envs",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "last-ingest-at",
+      "name": "Last ingest at",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "item-count",
+      "name": "Item count",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": []
+}

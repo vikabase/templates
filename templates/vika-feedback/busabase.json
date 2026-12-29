@@ -1,0 +1,66 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-feedback",
+  "displayName": {
+    "en": "Vika Feedback",
+    "zh-CN": "Vika 客户之声"
+  },
+  "description": {
+    "en": "Voice-of-customer desk: raw feedback, clustered feature requests, and the roadmap decision queue",
+    "zh-CN": "客户之声工作台：原始反馈、聚类后的功能诉求，配合路线图决策队列。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "sales-crm",
+    "risk:gated-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "sales-crm",
+    "schemaVersion": 1,
+    "airapp": "vika-feedback-app",
+    "tags": [
+      "sales-crm",
+      "risk:gated-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/inbox.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/requests.webp",
+      "assets/screenshots/roadmap.webp"
+    ],
+    "video": "assets/recordings/vika-feedback-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/inbox-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/requests-zh-CN.webp",
+          "assets/screenshots/roadmap-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Products and flag what needs my attention.",
+      "Cluster this week's new feedback into feature requests and show me what people ask for most."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-feedback-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-feedback-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-feedback.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

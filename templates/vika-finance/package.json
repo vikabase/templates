@@ -1,0 +1,18 @@
+{
+  "name": "vika-finance",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Finance VikaBase Cloud skill and trusted build/execute scripts.",
+  "scripts": {
+    "build": "node scripts/build_three_statement_model.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-finance-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

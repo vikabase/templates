@@ -1,0 +1,98 @@
+{
+  "name": "Obligations",
+  "description": "One row per contract obligation/milestone: linked contract, title, owner, due date, status, and evidence note. Status is toggled directly by the operator (e.g. marking an obligation done).",
+  "position": 1,
+  "fields": [
+    {
+      "slug": "obligation-id",
+      "name": "Obligation ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "contract-id",
+      "name": "Contract ID",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Owner",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "due-date",
+      "name": "Due date",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "evidence",
+      "name": "Evidence",
+      "type": "longtext",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "created-at",
+      "name": "Created at",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "Updated at",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "log-obligation",
+      "label": "Log a new obligation for a contract",
+      "body": "{target}\n\nRead the `vika-clm` skill in this folder and follow its workflow, then add the obligation or milestone I describe for the contract I name, with owner and due date, so it shows up in the tracker. This app never creates obligations from its own UI \u2014 writing the record directly is the intended way to get one in."
+    },
+    {
+      "key": "mark-obligation-done",
+      "label": "Mark an obligation done",
+      "body": "{target}\n\nRead the `vika-clm` skill in this folder, then mark the obligation I name as done and record the evidence note I give you."
+    },
+    {
+      "key": "obligations-at-risk",
+      "label": "What obligations are overdue or due soon?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-clm` skill in this folder, then list the obligations that are overdue or due soon, grouped by owner, with their linked contract."
+    }
+  ]
+}

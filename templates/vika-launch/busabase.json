@@ -1,0 +1,66 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-launch",
+  "displayName": {
+    "en": "Vika Launch",
+    "zh-CN": "Vika 产品发布"
+  },
+  "description": {
+    "en": "Product-launch command desk built on the RAMP discipline",
+    "zh-CN": "基于 RAMP 方法构建的产品发布指挥台。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "marketing",
+    "risk:gated-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "marketing",
+    "schemaVersion": 1,
+    "airapp": "vika-launch-app",
+    "tags": [
+      "marketing",
+      "risk:gated-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/assets.webp",
+      "assets/screenshots/checklist.webp",
+      "assets/screenshots/launchday.webp",
+      "assets/screenshots/overview.webp"
+    ],
+    "video": "assets/recordings/vika-launch-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/assets-zh-CN.webp",
+          "assets/screenshots/checklist-zh-CN.webp",
+          "assets/screenshots/launchday-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Launch Items and flag what needs my attention.",
+      "Assemble the launch checklist from my product docs and tell me what is blocking launch."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-launch-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-launch-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-launch.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "vika-portfolio-health",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Trusted scripts for vika-portfolio-health: workspace setup and AirApp publish.",
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

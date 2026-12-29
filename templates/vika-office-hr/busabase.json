@@ -1,0 +1,78 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-office-hr",
+  "displayName": {
+    "en": "People & Payroll Desk",
+    "zh-CN": "人事薪酬工作台"
+  },
+  "description": {
+    "en": "Employee records, labor contracts, salary proposals and monthly payroll reviews.",
+    "zh-CN": "管理员工档案、劳动合同、薪酬变动和月度工资复核。"
+  },
+  "version": "0.2.2",
+  "license": "MIT",
+  "tags": [
+    "office",
+    "hr",
+    "payroll",
+    "risk:read-only"
+  ],
+  "template": {
+    "category": "ops",
+    "schemaVersion": 1,
+    "airapp": "vika-office-hr-app",
+    "video": "assets/recordings/vika-office-hr-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/payroll-zh-CN.webp",
+          "assets/screenshots/attention-zh-CN.webp"
+        ],
+        "video": "assets/recordings/vika-office-hr-intro.mp4",
+        "videos": [
+          {
+            "src": "assets/recordings/vika-office-hr-intro.mp4",
+            "title": "Scenario introduction (English)",
+            "poster": "assets/screenshots/vika-office-hr-intro-poster.jpg"
+          },
+          {
+            "src": "assets/recordings/vika-office-hr-zh-CN.mp4",
+            "title": "Existing zh-CN demo"
+          }
+        ]
+      }
+    },
+    "tags": [
+      "office",
+      "hr",
+      "payroll",
+      "salary-review"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/payroll.webp",
+      "assets/screenshots/attention.webp"
+    ],
+    "agentPrompts": [
+      "Compare salary proposals with confirmed employee salaries and prepare a payroll-review checklist without applying unapproved changes.",
+      "Find labor contracts expiring within 60 days and assign renewal follow-ups to their HR owners."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-office-hr-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-office-hr-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-office-hr.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

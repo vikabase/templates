@@ -1,0 +1,54 @@
+{
+  "name": "Settings",
+  "description": "Reviewer/repo profile and the agent lock",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "show-profile",
+      "label": "What reviewer/repo config is active?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-pr-review` skill in this folder, then show me the current `vika-pr-review-profile` row — reviewer, repo filters, query, and review policy — that the next `generate_review_batch.mjs --apply` run will use."
+    },
+    {
+      "key": "check-lock",
+      "label": "Is a batch run currently locked?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-pr-review` skill in this folder, then check the `vika-pr-review-lock` row and tell me whether a review batch generation or execution is currently in progress."
+    }
+  ],
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "Record ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "payload",
+      "name": "Payload",
+      "type": "longtext",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "Updated at",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    }
+  ],
+  "views": []
+}

@@ -1,0 +1,66 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-audit",
+  "displayName": {
+    "en": "Vika Audit",
+    "zh-CN": "Vika 财务审核"
+  },
+  "description": {
+    "en": "Finance anomaly review desk: imported orders/invoices/payments, deterministic anomaly rules, and a human review queue",
+    "zh-CN": "财务异常审核台：导入的订单/发票/付款记录，规则化异常检测，配合人工审核队列。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "finance",
+    "risk:gated-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "finance",
+    "schemaVersion": 1,
+    "airapp": "vika-audit-app",
+    "tags": [
+      "finance",
+      "risk:gated-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/anomalies.webp",
+      "assets/screenshots/invoices.webp",
+      "assets/screenshots/orders.webp",
+      "assets/screenshots/overview.webp"
+    ],
+    "video": "assets/recordings/vika-audit-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/anomalies-zh-CN.webp",
+          "assets/screenshots/invoices-zh-CN.webp",
+          "assets/screenshots/orders-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Orders and flag what needs my attention.",
+      "Open Vika Audit and show me the items that need review."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-audit-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-audit-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-audit.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

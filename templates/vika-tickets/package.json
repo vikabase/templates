@@ -1,0 +1,19 @@
+{
+  "name": "vika-tickets",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Tickets VikaBase Cloud skill and trusted ingest/triage/execute scripts.",
+  "scripts": {
+    "ingest": "node scripts/ingest_intake.mjs",
+    "triage": "node scripts/apply_triage.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-tickets-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "vika-ecommerce-intel",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Ecommerce Intel VikaBase Cloud skill and the trusted decision-execution script.",
+  "scripts": {
+    "execute-decisions": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-ecommerce-intel-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "name": "Actions",
+  "description": "Agent-proposed action cards: renew domain, rotate key, investigate spend, restart service, ack incident",
+  "position": 4,
+  "fields": [
+    {
+      "slug": "action-id",
+      "name": "Action ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "ref",
+      "name": "Ref",
+      "type": "number",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "type",
+      "name": "Type",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "reason",
+      "name": "Reason",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "evidence",
+      "name": "Evidence",
+      "type": "longtext",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "plan",
+      "name": "Plan",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "target",
+      "name": "Target",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "Note",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "created-at",
+      "name": "Created at",
+      "type": "text",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "decision-verdict",
+      "name": "Decision verdict",
+      "type": "text",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "decision-note",
+      "name": "Decision note",
+      "type": "longtext",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "decided-at",
+      "name": "Decided at",
+      "type": "text",
+      "required": false,
+      "position": 13,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts":   [
+    {
+      "key": "review-queue",
+      "label": "Review the action queue",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-devops` skill in this folder, then list the action cards awaiting a decision, each with its type, reason, evidence, and proposed plan, so I can decide what to approve."
+    },
+    {
+      "key": "decide-action",
+      "label": "Approve, request changes, or block an action",
+      "body": "{target}\n\nRead the `vika-devops` skill in this folder and follow its workflow, then write my verdict (approve, request changes, or block) and note onto the action card I name. Never mark a card done yourself \u2014 that only happens after the real renewal/rotation/restart is performed outside the app and reported back."
+    },
+    {
+      "key": "complete-action",
+      "label": "Mark an approved action done",
+      "body": "{target}\n\nRead the `vika-devops` skill in this folder and follow its workflow, then, only after I confirm the real-world renewal/rotation/restart already happened, mark the named action card done with a note describing what was done, and append the matching event."
+    }
+  ]
+}

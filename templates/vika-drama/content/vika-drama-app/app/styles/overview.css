@@ -1,0 +1,218 @@
+@layer overview {
+  .row-arrow {
+    color: var(--faint);
+    font-size: var(--text-sm);
+  }
+
+  .section-label {
+    padding: 14px 20px 10px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 650;
+  }
+
+  /* Overview body: guided next steps + production status on the left, the
+   * series bible form on the right. */
+  .ws-overview .page-hero h1 {
+    margin-bottom: 0;
+  }
+
+  .ws-overview .page-hero p {
+    max-width: 80ch;
+    margin: 8px 0 0;
+    line-height: 1.55;
+  }
+
+  .hyperframe-card h3,
+  .visual-bible-card h3 {
+    margin-top: 0;
+  }
+
+  .overview-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .overview-main {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .overview-steps,
+  .overview-side,
+  .overview-series {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .overview-series .detail-card {
+    border: 0;
+    padding: 18px 20px 20px;
+  }
+
+  .overview-side .hyperframe-card,
+  .overview-side .visual-bible-card {
+    border: 0;
+    padding: 16px 20px;
+  }
+
+  .overview-side .visual-bible-card {
+    border-top: 1px solid var(--line);
+  }
+
+  .overview-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 20px;
+    border-top: 1px solid var(--line);
+    color: inherit;
+    background: transparent;
+    text-align: left;
+    transition: background var(--ease);
+  }
+
+  .overview-row:hover {
+    background: var(--surface-hover);
+  }
+
+  .hyperframe-card {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .hyperframe-card .section-head {
+    margin-bottom: 0;
+  }
+
+  .hyperframe-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hyperframe-metrics div {
+    display: grid;
+    gap: 2px;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
+  }
+
+  .hyperframe-metrics strong {
+    font-size: var(--text-lg);
+  }
+
+  .hyperframe-metrics span {
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+
+  .hyperframe-list {
+    display: grid;
+    gap: 7px;
+  }
+
+  .hyperframe-list h4 {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 750;
+  }
+
+  .hyperframe-list.compact {
+    gap: 6px;
+  }
+
+  .hyperframe-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .hyperframe-row code {
+    overflow: hidden;
+    color: var(--ink);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hf-chip {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--surface-soft);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: var(--text-xs);
+  }
+
+  .visual-bible-card {
+    grid-template-columns: minmax(0, 1fr) 116px;
+    align-items: center;
+  }
+
+  .visual-bible-card .reference-grid {
+    min-width: 0;
+  }
+
+  .visual-bible-card .reference-grid figure:not(:first-child) {
+    display: none;
+  }
+
+  .visual-bible-card .asset-placeholder {
+    min-height: 64px;
+  }
+
+  @media (max-width: 1100px) {
+    .overview-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .overview-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 8px 14px;
+    }
+
+    .overview-row .row-key {
+      display: none;
+    }
+
+    .hyperframe-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .visual-bible-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* Unlayered on purpose: base-ui's unlayered `.ws-overview .page-hero h1` sets
+ * the title size, and only an unlayered rule can step it down on a phone. */
+@media (max-width: 720px) {
+  .ws-overview .page-hero h1 {
+    font-size: var(--text-2xl);
+  }
+}

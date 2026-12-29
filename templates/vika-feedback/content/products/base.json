@@ -1,0 +1,45 @@
+{
+  "name": "Products",
+  "description": "Products feedback can be about",
+  "agentPrompts": [
+    {
+      "key": "register-product",
+      "label": "Register a new product",
+      "body": "{target}\n\nRead the `vika-feedback` skill in this folder and follow its workflow, then register the product I describe — id, display name, and one-line tagline — so feedback can be tagged to it."
+    },
+    {
+      "key": "list-products",
+      "label": "What products do we track feedback for?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-feedback` skill in this folder, then list the registered products with their tagline."
+    }
+  ],
+  "position": 0,
+  "fields": [
+    {
+      "slug": "product-id",
+      "name": "Product ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "display-name",
+      "name": "Display name",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "tagline",
+      "name": "Tagline",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    }
+  ],
+  "views": []
+}

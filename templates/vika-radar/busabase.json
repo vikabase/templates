@@ -1,0 +1,68 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-radar",
+  "displayName": {
+    "en": "Vika Radar",
+    "zh-CN": "Vika 市场雷达"
+  },
+  "description": {
+    "en": "Market-intelligence desk: competitor signals, research briefs and cited reports, trend movers, and opportunities, triaged into what to act on",
+    "zh-CN": "市场情报工作台：竞对信号、带引用的调研报告、趋势变化与机会，分诊出值得做的事。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "growth",
+    "risk:local-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "growth",
+    "schemaVersion": 1,
+    "airapp": "vika-radar-app",
+    "tags": [
+      "growth",
+      "risk:local-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/research.webp",
+      "assets/screenshots/signals.webp",
+      "assets/screenshots/trends.webp",
+      "assets/screenshots/watchlist.webp"
+    ],
+    "video": "assets/recordings/vika-radar-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/research-zh-CN.webp",
+          "assets/screenshots/signals-zh-CN.webp",
+          "assets/screenshots/trends-zh-CN.webp",
+          "assets/screenshots/watchlist-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Watchlist and flag what needs my attention.",
+      "Run a monitoring pass on my watchlist and tell me which competitor moves matter."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-radar-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-radar-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-radar.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

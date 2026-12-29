@@ -1,0 +1,334 @@
+import {
+  airAppRecordFields,
+  inspectProvisionedResources,
+  provisionDeclaredResources,
+  createAirAppRecords,
+  isAirAppWriteQueued,
+} from "../../vendor/vikabase-airapp.js";
+import { createRuntimeClient } from "../busabase-client.js";
+import { appConfig } from "../config.js?v=0.1.3";
+import {
+  DECISION_ACTIONS,
+  buildConfigSummary,
+  buildSnapshot,
+  evaluateGeoGate,
+  normalizeGeoOpportunityRow,
+  normalizeOpportunityRow,
+  normalizePageRow,
+  normalizeQueryRow,
+  normalizeSettingsRow,
+  normalizeSiteRow,
+  statusForVerdict,
+} from "../seo-model.js?v=0.1.3";
+
+const allowedReads = new Set(appConfig.permissions.readProcedures);
+const allowedSetup = new Set(appConfig.permissions.setupProcedures);
+const allowedWrites = new Set(appConfig.permissions.writeProcedures);
+const BROWSED_KEYS = ["sites", "queries", "pages", "opportunities", "geo-opportunities"];
+const ROW_NORMALIZERS = {
+  sites: normalizeSiteRow,
+  queries: normalizeQueryRow,
+  pages: normalizePageRow,
+  opportunities: normalizeOpportunityRow,
+  "geo-opportunities": normalizeGeoOpportunityRow,
+};
+
+const normalizeFields = (fields) =>
+  Object.fromEntries(Object.entries(fields || {}).map(([slug, value]) => [slug.replaceAll("-", "_"), value]));
+const toBusabaseFields = (fields) =>
+  Object.fromEntries(Object.entries(fields).map(([key, value]) => [key.replaceAll("_", "-"), value]));
+
+let runtimeClient;
+let runtimeBases = new Map();
+let pendingSetupError = "";
+
+async function ensureResources() {
+  runtimeClient = runtimeClient || createRuntimeClient();
+  if (!allowedReads.has("nodes.list") || !allowedReads.has("nodes.get")) {
+    throw new Error("PROCEDURE_DENIED: nodes.list/nodes.get");
+  }
+  let resources = await inspectProvisionedResources(runtimeClient, appConfig);
+  if (resources.folder && resources.missing.length === 0 && resources.repairs.length) {
+    if (!allowedReads.has("bases.get") || !allowedSetup.has("nodes.updateMetadata")) {
+      throw new Error("PROCEDURE_DENIED: bases.get/nodes.updateMetadata");
+    }
+    resources = await provisionDeclaredResources(runtimeClient, appConfig);
+  }
+  if (!resources.folder || resources.missing.length) {
+    if (pendingSetupError) throw new Error(pendingSetupError);
+    const names = resources.missing.map((base) => base.name).join(", ");
+    throw new Error(`SETUP_REQUIRED: ${names || appConfig.folder.name}`);
+  }
+  pendingSetupError = "";
+  runtimeBases = new Map(resources.bases.map((base) => [base.key, base]));
+  return resources;
+}
+
+function base(key) {
+  const declared = runtimeBases.get(key);
+  if (!declared) throw new Error(`SETUP_REQUIRED: ${key}`);
+  return declared;
+}
+
+const initialCursors = new Map();
+
+// Record reads and writes go through the SDK's helpers, bound to this app's client.
+// A person's write leaves `autoMerge` unset, so VikaBase decides from their own
+// permission: it lands now with write access and becomes a ChangeRequest without
+// it. The response says which happened; `isAirAppWriteQueued` reads it.
+const sdkRecords = () => createAirAppRecords(runtimeClient, { appId: appConfig.appId });
+
+const toRow = (record) => ({
+  ...normalizeFields(airAppRecordFields(record)),
+  __recordId: record.id,
+  __headCommitId: record.headCommitId || record.headCommit?.id,
+});
+
+// What the UI renders for a page of a browsed Base, however the page was read.
+const toViewRows = (key, rows) => (ROW_NORMALIZERS[key] ? rows.map(ROW_NORMALIZERS[key]) : rows);
+
+async function readPage(key, cursor) {
+  if (!allowedReads.has("records.list")) throw new Error("PROCEDURE_DENIED: records.list");
+  const declared = base(key);
+  const page = await sdkRecords().readPage({
+    baseId: declared.baseId,
+    limit: declared.readLimit,
+    cursor,
+  });
+  return { rows: page.records.map(toRow), nextCursor: page.nextCursor };
+}
+
+async function readPageRows(key) {
+  const page = await readPage(key);
+  initialCursors.set(key, page.nextCursor);
+  return page.rows;
+}
+
+async function countRecords(key, filters) {
+  if (!allowedReads.has("records.count")) return null;
+  try {
+    const { total } = await runtimeClient.records.count({
+      baseId: base(key).baseId,
+      ...(filters ? { filters } : {}),
+    });
+    return total;
+  } catch {
+    return null;
+  }
+}
+
+async function findRecord(key, idFieldSlug, idValue) {
+  if (!allowedReads.has("records.get")) throw new Error("PROCEDURE_DENIED: records.get");
+  const declared = base(key);
+  return sdkRecords().findRecord({ baseId: declared.baseId, fieldSlug: idFieldSlug, valueText: idValue });
+}
+
+async function upsert(key, idFieldSlug, idValue, fields, message) {
+  if (!allowedWrites.has("bases.createChangeRequest") || !allowedWrites.has("records.changeRequest")) {
+    throw new Error("PROCEDURE_DENIED: records.changeRequest");
+  }
+  const declared = base(key);
+  const { response } = await sdkRecords().upsert({
+    baseId: declared.baseId,
+    fieldSlug: idFieldSlug,
+    valueText: idValue,
+    fields: toBusabaseFields(fields),
+    message,
+  });
+  return response;
+}
+
+async function readSettingsRow() {
+  const rows = await readPageRows("settings");
+  const row = rows.find((candidate) => candidate.record_id === "config");
+  if (row || !initialCursors.get("settings")) return row || {};
+  // In a Settings Base longer than one page the config row may be older than page 1.
+  const record = await findRecord("settings", "record-id", "config");
+  return record ? toRow(record) : {};
+}
+
+export const busabaseProvider = {
+  kind: "busabase",
+
+  async getState() {
+    await ensureResources();
+    initialCursors.clear();
+    const recordCountsPromise = Promise.all(BROWSED_KEYS.map((key) => countRecords(key)));
+    const [sites, queries, pages, opportunities, geoOpportunities, entitySignals, aiVisibilityPrompts, settings] =
+      await Promise.all([
+        readPageRows("sites"),
+        readPageRows("queries"),
+        readPageRows("pages"),
+        readPageRows("opportunities"),
+        readPageRows("geo-opportunities"),
+        readPageRows("entity-signals"),
+        readPageRows("ai-visibility"),
+        readSettingsRow(),
+      ]);
+    const snapshot = buildSnapshot({
+      sites,
+      queries,
+      pages,
+      opportunities,
+      geoOpportunities,
+      entitySignals,
+      aiVisibilityPrompts,
+      settings,
+    });
+    const recordCounts = await recordCountsPromise;
+    return {
+      app: "vika-seo",
+      demo: false,
+      data_provider: "busabase",
+      pagination: Object.fromEntries(BROWSED_KEYS.map((key) => [key, initialCursors.get(key) || null])),
+      totals: Object.fromEntries(BROWSED_KEYS.map((key, index) => [key, recordCounts[index]])),
+      onboarding: { completed: sites.length > 0, config_version: "1" },
+      lock: null,
+      config_summary: buildConfigSummary({ settings: normalizeSettingsRow(settings) }),
+      snapshot,
+    };
+  },
+
+  // Human verdict on an SEO opportunity, written directly onto the
+  // opportunity record. No separate decisions.json-equivalent bucket:
+  // VikaBase reads are always live, so the record itself is the single
+  // source of truth for both the draft and its review state.
+  async decideOpportunity({ opportunity_id, action, note = "", draft } = {}) {
+    if (!opportunity_id || typeof opportunity_id !== "string") throw new Error("opportunity_id is required");
+    if (!action || !DECISION_ACTIONS.has(action)) {
+      throw new Error(`action must be one of: ${[...DECISION_ACTIONS].join(", ")}`);
+    }
+    await ensureResources();
+    const existing = await findRecord("opportunities", "opportunity-id", opportunity_id);
+    if (!existing) throw new Error(`Unknown opportunity: ${opportunity_id}`);
+    const current = normalizeFields(existing.headCommit?.payload || existing.headCommit?.fields || existing.fields);
+    const now = new Date().toISOString();
+    const nextFields = {
+      ...current,
+      opportunity_id,
+      status: statusForVerdict(action, current.status || "needs_review"),
+      decision_action: action,
+      decision_note: String(note || ""),
+      decision_draft: typeof draft === "string" ? draft : current.decision_draft || "",
+      decided_at: now,
+    };
+    const result = await upsert(
+      "opportunities",
+      "opportunity-id",
+      opportunity_id,
+      nextFields,
+      `Decision on opportunity ${opportunity_id}: ${action}`,
+    );
+    return { ok: true, pending: isAirAppWriteQueued(result), change_request_id: isAirAppWriteQueued(result) ? result?.id || "" : "" };
+  },
+
+  // Human verdict on a GEO content-optimization opportunity. geo-qa is a
+  // hard gate: a BLOCKed change cannot be approved (matches the retired
+  // local-file provider's HTTP 422 behavior, now a thrown Error).
+  async decideGeoOpportunity({ geo_opportunity_id, action, note = "", draft } = {}) {
+    if (!geo_opportunity_id || typeof geo_opportunity_id !== "string") {
+      throw new Error("geo_opportunity_id is required");
+    }
+    if (!action || !DECISION_ACTIONS.has(action)) {
+      throw new Error(`action must be one of: ${[...DECISION_ACTIONS].join(", ")}`);
+    }
+    await ensureResources();
+    const existing = await findRecord("geo-opportunities", "geo-opportunity-id", geo_opportunity_id);
+    if (!existing) throw new Error(`Unknown GEO opportunity: ${geo_opportunity_id}`);
+    const current = normalizeFields(existing.headCommit?.payload || existing.headCommit?.fields || existing.fields);
+    const effectiveDraft = typeof draft === "string" ? draft : current.decision_draft || current.draft || "";
+    if (action === "approve") {
+      const gate = evaluateGeoGate({
+        draft: effectiveDraft,
+        claims: current.claims ? JSON.parse(current.claims) : [],
+        has_schema: current.has_schema === "true",
+        has_qa_block: current.has_qa_block === "true",
+      });
+      if (gate.verdict === "BLOCK") {
+        throw new Error("geo-qa BLOCK: resolve the failing checks before approving this GEO change.");
+      }
+    }
+    const now = new Date().toISOString();
+    const nextFields = {
+      ...current,
+      geo_opportunity_id,
+      status: statusForVerdict(action, current.status || "needs_review"),
+      decision_action: action,
+      decision_note: String(note || ""),
+      decision_draft: typeof draft === "string" ? draft : current.decision_draft || "",
+      decided_at: now,
+    };
+    const result = await upsert(
+      "geo-opportunities",
+      "geo-opportunity-id",
+      geo_opportunity_id,
+      nextFields,
+      `Decision on GEO opportunity ${geo_opportunity_id}: ${action}`,
+    );
+    return { ok: true, pending: isAirAppWriteQueued(result), change_request_id: isAirAppWriteQueued(result) ? result?.id || "" : "" };
+  },
+
+  // Update one entity-readiness signal's status, written directly onto the
+  // signal record — the record is the only source of truth, no separate
+  // overrides bucket.
+  async updateEntitySignal({ signal_id, status, note = "" } = {}) {
+    if (!signal_id || typeof signal_id !== "string") throw new Error("signal_id is required");
+    if (!["present", "partial", "missing"].includes(status)) {
+      throw new Error("status must be one of: present, partial, missing");
+    }
+    await ensureResources();
+    const existing = await findRecord("entity-signals", "signal-id", signal_id);
+    if (!existing) throw new Error(`Unknown entity signal: ${signal_id}`);
+    const current = normalizeFields(existing.headCommit?.payload || existing.headCommit?.fields || existing.fields);
+    const nextFields = {
+      ...current,
+      signal_id,
+      status,
+      detail: note ? String(note) : current.detail || "",
+    };
+    const result = await upsert(
+      "entity-signals",
+      "signal-id",
+      signal_id,
+      nextFields,
+      `Update entity signal ${signal_id}: ${status}`,
+    );
+    return { ok: true, pending: isAirAppWriteQueued(result), change_request_id: isAirAppWriteQueued(result) ? result?.id || "" : "" };
+  },
+
+  async fetchPage(key, cursor) {
+    await ensureResources();
+    const page = await readPage(key, cursor);
+    return { ...page, rows: toViewRows(key, page.rows) };
+  },
+
+  // Page `page` of a Base in one request, in fetchPage's order and row shape.
+  // With `query`, a page of the records that match it anywhere in the Base.
+  async listPage(key, { page = 1, pageSize, query = "" } = {}) {
+    if (!allowedReads.has("records.listPage")) throw new Error("PROCEDURE_DENIED: records.listPage");
+    if (!runtimeBases.has(key)) await ensureResources();
+    const declared = base(key);
+    const { records, ...result } = await runtimeClient.records.listPage({
+      baseId: declared.baseId,
+      page,
+      pageSize: pageSize || declared.readLimit,
+      ...(query ? { find: { query } } : {}),
+    });
+    return { ...result, rows: toViewRows(key, records.map(toRow)) };
+  },
+
+  async provisionResources() {
+    if (!allowedSetup.has("nodes.createChangeRequest") || !allowedSetup.has("nodes.updateMetadata")) {
+      throw new Error("PROCEDURE_DENIED: nodes.createChangeRequest/nodes.updateMetadata");
+    }
+    const client = runtimeClient || createRuntimeClient();
+    try {
+      return await provisionDeclaredResources(client, appConfig);
+    } catch (error) {
+      if (String(error?.message || error).startsWith("SETUP_PENDING:")) {
+        pendingSetupError = String(error.message);
+      }
+      throw error;
+    }
+  },
+};

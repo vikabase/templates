@@ -1,0 +1,20 @@
+{
+  "name": "vika-devops",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika DevOps VikaBase Cloud skill and trusted service/domain/spend check scripts.",
+  "scripts": {
+    "check-services": "node scripts/check_services.mjs",
+    "sync-domains": "node scripts/sync_domains.mjs",
+    "ingest-spend": "node scripts/ingest_spend.mjs",
+    "execute-decisions": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-devops-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

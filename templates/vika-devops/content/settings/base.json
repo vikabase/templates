@@ -1,0 +1,61 @@
+{
+  "name": "Settings",
+  "description": "Thresholds for expiry warnings, degraded latency, and spend anomaly detection, a single settings row",
+  "position": 6,
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "Record ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "expiry-warning-days",
+      "name": "Expiry warning days",
+      "type": "number",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "expiry-critical-days",
+      "name": "Expiry critical days",
+      "type": "number",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "degraded-latency-ms",
+      "name": "Degraded latency ms",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "spend-anomaly-pct",
+      "name": "Spend anomaly pct",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts":   [
+    {
+      "key": "update-thresholds",
+      "label": "Update the alert thresholds",
+      "body": "{target}\n\nRead the `vika-devops` skill in this folder and follow its workflow, then update the expiry-warning days, expiry-critical days, degraded-latency threshold, or spend-anomaly percentage I give you through the roster thresholds path \u2014 never write the settings row directly."
+    },
+    {
+      "key": "current-thresholds",
+      "label": "What are the current alert thresholds?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-devops` skill in this folder, then tell me the current expiry-warning/critical day thresholds, degraded-latency threshold, and spend-anomaly percentage."
+    }
+  ]
+}

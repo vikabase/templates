@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika Local Model Lab"
+  short_description: "Curate VikaBase datasets and run reproducible MLX fine-tunes"
+  default_prompt: "Use $vika-local-model-lab to review training data, run a local MLX fine-tune, and compare the adapter with its baseline."

@@ -1,0 +1,18 @@
+{
+  "name": "vika-homework-coach",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Homework Coach VikaBase Cloud skill and trusted record/execute scripts.",
+  "scripts": {
+    "record": "node scripts/record_homework.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-homework-coach-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-money",
+  "displayName": {
+    "en": "Vika Money",
+    "zh-CN": "Vika 资金台账"
+  },
+  "description": {
+    "en": "Aggregated money ledger across Mercury, Stripe, Airwallex, and Creem",
+    "zh-CN": "汇总 Mercury、Stripe、Airwallex 与 Creem 的资金台账。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "finance",
+    "risk:read-only",
+    "surface:busabase",
+    "surface:mercury",
+    "surface:stripe",
+    "surface:airwallex",
+    "surface:creem"
+  ],
+  "template": {
+    "category": "finance",
+    "schemaVersion": 1,
+    "airapp": "vika-money-app",
+    "tags": [
+      "finance",
+      "risk:read-only",
+      "surface:busabase",
+      "surface:mercury",
+      "surface:stripe",
+      "surface:airwallex",
+      "surface:creem"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/accounts.webp",
+      "assets/screenshots/detail.webp",
+      "assets/screenshots/invoices.webp",
+      "assets/screenshots/ledger.webp",
+      "assets/screenshots/overview.webp"
+    ],
+    "video": "assets/recordings/vika-money-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/accounts-zh-CN.webp",
+          "assets/screenshots/detail-zh-CN.webp",
+          "assets/screenshots/invoices-zh-CN.webp",
+          "assets/screenshots/ledger-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Accounts and flag what needs my attention.",
+      "Which transactions still need to be matched to an invoice?"
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-money-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-money-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-money.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

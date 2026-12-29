@@ -1,0 +1,101 @@
+{
+  "name": "Email Settings",
+  "description": "Account configuration, Vault references, locks, and scan state",
+  "agentPrompts": [
+    {
+      "key": "configure-mailbox",
+      "label": "Add or update a mailbox account",
+      "body": "{target}\n\nRead the `vika-email` skill in this folder and follow its workflow, then create or update the `vika-email-config` record with the non-secret account details I give — mailbox address, aliases, IMAP/SMTP host/port/security, folders, mailbox group, and outbound identities. Never write secret values here; name the Vault reference instead and tell me which Vault keys still need to be added."
+    },
+    {
+      "key": "onboarding-check",
+      "label": "Is my mailbox setup ready to scan?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-email` skill in this folder, then check whether the Folder, Reviews/Contacts/Settings Bases, and Drive exist, whether Email Settings has a configured mailbox, and whether every IMAP/SMTP endpoint names a resolvable Vault reference. Tell me exactly what is missing, if anything."
+    }
+  ],
+  "position": 2,
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Name",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "record-id",
+      "name": "Record ID",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "payload",
+      "name": "Configuration",
+      "type": "json",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "vault-refs",
+      "name": "Vault References",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "locked",
+      "name": "Locked",
+      "type": "checkbox",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "message",
+      "name": "Message",
+      "type": "longtext",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Owner",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "started-at",
+      "name": "Started At",
+      "type": "date",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "Updated At",
+      "type": "date",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": []
+}

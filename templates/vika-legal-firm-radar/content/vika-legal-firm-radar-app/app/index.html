@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark">
+    <title>Legal Firm Radar</title>
+    <link rel="stylesheet" href="./base-ui.css">
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./vendor/vikabase-airapp-gate.css">
+    <link rel="stylesheet" href="./accent-theme.css">
+  </head>
+  <body class="ws-has-mobile-bar legal-profile-firm">
+    <div class="app-shell">
+      <aside class="sidebar" id="appSidebar">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">L</div>
+          <div class="brand-copy">
+            <div class="brand-title" data-i18n="appTitle">Legal Firm Radar</div>
+            <div class="brand-subtitle" data-i18n="appSubtitle">Practice analytics and lawyer profiles</div>
+          </div>
+          <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-controls="appSidebar" aria-expanded="true" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <span class="sidebar-toggle-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <section class="human-work">
+          <div class="human-label" data-i18n="humanAttention">Human attention</div>
+          <a class="human-primary" href="#/review">
+            <span data-i18n="humanTask">Need partner review</span>
+            <strong id="count-needs">0</strong>
+          </a>
+          <div class="human-secondary">
+            <a href="#/approved"><b id="count-ready">0</b> <span data-i18n="readyLabel">Approved reports</span></a>
+            <a href="#/blocked"><b id="count-blocked">0</b> <span data-i18n="blockedLabel">Blocked insights</span></a>
+          </div>
+        </section>
+        <div class="sidebar-separator"></div>
+        <nav class="filters" aria-label="Main">
+          <a href="#/overview" data-route="overview"><span data-i18n="overview">Overview</span></a>
+        </nav>
+        <div class="nav-label" data-i18n="workflow">Workflow</div>
+        <nav class="filters" aria-label="Workflow">
+          <a href="#/items" data-route="items"><span data-i18n="allItems">All items</span><span class="nav-count" data-nav-count="items"></span></a>
+          <a href="#/review" data-route="review"><span data-i18n="needsReview">Needs review</span></a>
+          <a href="#/approved" data-route="approved"><span data-i18n="approved">Approved</span><span class="nav-count" data-nav-count="approved"></span></a>
+          <a href="#/done" data-route="done"><span data-i18n="done">Done</span><span class="nav-count" data-nav-count="done"></span></a>
+          <a href="#/blocked" data-route="blocked"><span data-i18n="blocked">Blocked</span></a>
+        </nav>
+        <div class="nav-label" data-i18n="views">Views</div>
+        <nav class="filters" aria-label="Views">
+          <a href="#/checks" data-route="checks"><span data-i18n="checks">Checks</span><span class="nav-count" data-nav-count="checks"></span></a>
+          <a href="#/entities" data-route="entities"><span data-i18n="entities">Library</span><span class="nav-count" data-nav-count="entities"></span></a>
+          <a href="#/settings" data-route="settings"><span data-i18n="settings">Settings</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <select id="language" aria-label="Language">
+            <option value="auto">Auto</option>
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+          </select>
+          <button id="refresh" class="button" type="button">Refresh</button>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="mobile-topbar">
+          <button id="mobileSidebarToggle" class="mobile-sidebar-toggle" type="button" aria-controls="appSidebar" title="Open sidebar" aria-label="Open sidebar">
+            <span class="sidebar-toggle-icon" aria-hidden="true"></span>
+          </button>
+          <div class="mobile-title">
+            <strong id="mobileViewTitle">Overview</strong>
+            <span id="mobileViewMeta"></span>
+          </div>
+          <button id="mobileRefresh" class="icon-button" type="button" title="Refresh" aria-label="Refresh">↻</button>
+        </div>
+        <div id="loadState" class="load-state" role="status">Loading</div>
+        <!-- Overview is the only page with a hero and a metrics band. -->
+        <section id="overviewPage" class="ws-overview" hidden>
+          <header class="page-hero">
+            <div>
+              <h1 id="overviewTitle">Legal Firm Radar</h1>
+              <p id="overviewLead"></p>
+            </div>
+            <div class="page-actions">
+              <a id="overviewAction" class="button primary" href="#/review">Open review queue</a>
+            </div>
+          </header>
+          <div id="overviewMetrics" class="ws-metrics" aria-label="Firm summary"></div>
+          <div id="overviewBody"></div>
+        </section>
+        <!-- Record views: one toolbar row over a full-bleed table. -->
+        <section id="viewPage" class="ws-view" hidden>
+          <header class="ws-toolbar">
+            <div class="ws-title">
+              <h1 id="viewTitle"></h1>
+              <span id="viewCount" class="ws-count"></span>
+            </div>
+            <div class="ws-actions">
+              <label class="toolbar-search">
+                <span class="sr-only" data-i18n="search">Search</span>
+                <input id="search" type="search" autocomplete="off" placeholder="Search">
+              </label>
+            </div>
+          </header>
+          <div id="workspace" class="ws-workspace">
+            <div id="listPanel" class="ws-list"></div>
+            <aside id="detailPanel" class="ws-detail" aria-live="polite">
+              <div id="detailBar" class="ws-detail-bar">
+                <button id="detailBack" class="button" type="button">Back to list</button>
+                <a id="detailExpand" class="button" hidden>Open full page</a>
+              </div>
+              <div id="detailBody"></div>
+            </aside>
+          </div>
+        </section>
+        <section id="settingsPage" class="ws-view" hidden>
+          <header class="ws-toolbar">
+            <div class="ws-title"><h1 id="settingsTitle">Settings</h1></div>
+          </header>
+          <div id="settingsContent" class="settings-scroll"></div>
+        </section>
+      </main>
+    </div>
+    <div id="sidebarScrim" class="sidebar-scrim" hidden></div>
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./accent-theme.js"></script>
+  </body>
+</html>

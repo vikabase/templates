@@ -1,0 +1,19 @@
+{
+  "name": "vika-audit",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Audit VikaBase Cloud skill and trusted import/checks/execute scripts.",
+  "scripts": {
+    "import": "node scripts/import_tables.mjs",
+    "checks": "node scripts/run_checks.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-audit-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

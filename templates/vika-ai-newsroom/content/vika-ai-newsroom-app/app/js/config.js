@@ -1,0 +1,128 @@
+export const appConfig = {
+  appId: "vika-ai-newsroom",
+  appName: "Vika AI Newsroom",
+  deployment: "cloud",
+  locale: "auto",
+  readOnly: false,
+  spaceId: "",
+  schemaVersion: 1,
+  // Where a record opens, per Base (see app.js for the reasoning):
+  //   signals → split   the daily review queue, worked top to bottom
+  //   actions → drawer  scanned, one decided, back to the list
+  //   drafts  → page    long copy edited in place: a workplace of its own
+  //   sources → drawer  a short fact list, read and returned
+  ui: { detail_modes: { signals: "split", actions: "drawer", drafts: "page", sources: "drawer" } },
+  folder: {
+    name: "Vika AI Newsroom",
+    description:
+      "Daily industry-intelligence cockpit for AI/news-source intelligence: source-backed signals, buyer-intent interpretation, approved sales/operating actions, and channel drafts (sales opener / LinkedIn post / client memo) for review before any external handoff. Signals/actions/drafts enter VikaBase only through the agent's own browsing-and-writing workflow (see SKILL.md); the AirApp itself is read/decision-only.",
+    slug: "vika-ai-newsroom",
+  },
+  airApp: { name: "Vika AI Newsroom", slug: "vika-ai-newsroom-app", resourceKey: "vika-ai-newsroom-app" },
+  bases: [
+    {
+      key: "signals",
+      name: "Signals",
+      slug: "vika-ai-newsroom-signals",
+      description:
+        "Source-backed AI/news-source signals: evidence link, why-it-matters, buyer-intent interpretation, confidence, risk badges, and a suggested action. Created by the agent's own workflow, decided (approve/request_changes/block) directly on this row.",
+      readLimit: 50,
+      fields: [
+        { slug: "signal-id", name: "Signal ID", type: "text", required: true },
+        { slug: "ref", name: "Ref", type: "number", required: false },
+        { slug: "title", name: "Title", type: "text", required: false },
+        { slug: "summary", name: "Summary", type: "longtext", required: false },
+        { slug: "why-it-matters", name: "Why it matters", type: "longtext", required: false },
+        { slug: "buyer-intent", name: "Buyer intent", type: "longtext", required: false },
+        { slug: "confidence", name: "Confidence", type: "number", required: false },
+        { slug: "detected-at", name: "Detected at", type: "text", required: false },
+        { slug: "status", name: "Status", type: "text", required: false },
+        { slug: "risk", name: "Risk (JSON array)", type: "longtext", required: false },
+        { slug: "source-name", name: "Source name", type: "text", required: false },
+        { slug: "source-url", name: "Source URL", type: "text", required: false },
+        { slug: "suggested-action-id", name: "Suggested action ID", type: "text", required: false },
+        { slug: "decision-verdict", name: "Decision verdict", type: "text", required: false },
+        { slug: "decision-comment", name: "Decision comment", type: "longtext", required: false },
+        { slug: "decided-at", name: "Decided at", type: "text", required: false },
+      ],
+    },
+    {
+      key: "actions",
+      name: "Actions",
+      slug: "vika-ai-newsroom-actions",
+      description:
+        "Approved/blocked/reviewable sales or operating actions linked to today's signals, with owner, priority, reason, and the concrete next step.",
+      readLimit: 50,
+      fields: [
+        { slug: "action-id", name: "Action ID", type: "text", required: true },
+        { slug: "ref", name: "Ref", type: "number", required: false },
+        { slug: "title", name: "Title", type: "text", required: false },
+        { slug: "summary", name: "Summary", type: "longtext", required: false },
+        { slug: "status", name: "Status", type: "text", required: false },
+        { slug: "priority", name: "Priority", type: "text", required: false },
+        { slug: "owner", name: "Owner", type: "text", required: false },
+        { slug: "reason", name: "Reason", type: "longtext", required: false },
+        { slug: "linked-signal-ids", name: "Linked signal IDs (JSON array)", type: "longtext", required: false },
+        { slug: "next-step", name: "Next step", type: "longtext", required: false },
+        { slug: "decision-verdict", name: "Decision verdict", type: "text", required: false },
+        { slug: "decision-comment", name: "Decision comment", type: "longtext", required: false },
+        { slug: "decided-at", name: "Decided at", type: "text", required: false },
+      ],
+    },
+    {
+      key: "drafts",
+      name: "Drafts",
+      slug: "vika-ai-newsroom-drafts",
+      description:
+        "Editable channel drafts (sales opener / LinkedIn post / client memo) tied to an approved action, kept behind a review gate until approved.",
+      readLimit: 50,
+      fields: [
+        { slug: "draft-id", name: "Draft ID", type: "text", required: true },
+        { slug: "ref", name: "Ref", type: "number", required: false },
+        { slug: "channel", name: "Channel", type: "text", required: false },
+        { slug: "title", name: "Title", type: "text", required: false },
+        { slug: "body", name: "Body", type: "longtext", required: false },
+        { slug: "edited-body", name: "Edited body", type: "longtext", required: false },
+        { slug: "status", name: "Status", type: "text", required: false },
+        { slug: "risk", name: "Risk (JSON array)", type: "longtext", required: false },
+        { slug: "linked-action-id", name: "Linked action ID", type: "text", required: false },
+        { slug: "decision-verdict", name: "Decision verdict", type: "text", required: false },
+        { slug: "decision-comment", name: "Decision comment", type: "longtext", required: false },
+        { slug: "decided-at", name: "Decided at", type: "text", required: false },
+      ],
+    },
+    {
+      key: "sources",
+      name: "Sources",
+      slug: "vika-ai-newsroom-sources",
+      description: "Configured news/source categories, freshness, and coverage gaps.",
+      readLimit: 20,
+      fields: [
+        { slug: "source-id", name: "Source ID", type: "text", required: true },
+        { slug: "label", name: "Label", type: "text", required: false },
+        { slug: "status", name: "Status", type: "text", required: false },
+        { slug: "freshness", name: "Freshness", type: "text", required: false },
+        { slug: "coverage", name: "Coverage", type: "longtext", required: false },
+      ],
+    },
+    {
+      key: "settings",
+      name: "Settings",
+      slug: "vika-ai-newsroom-settings",
+      description:
+        "Sanitized batch metadata (schema version, batch id, generated-at, buyer, offer), one row keyed by kind",
+      readLimit: 20,
+      fields: [
+        { slug: "record-id", name: "Record ID", type: "text", required: true },
+        { slug: "kind", name: "Kind", type: "text", required: true },
+        { slug: "payload", name: "Payload (JSON object)", type: "longtext", required: false },
+        { slug: "updated-at", name: "Updated at", type: "text", required: false },
+      ],
+    },
+  ],
+  permissions: {
+    readProcedures: ["nodes.list", "nodes.get", "bases.get", "records.list", "records.get", "records.count"],
+    setupProcedures: ["nodes.createChangeRequest", "nodes.updateMetadata"],
+    writeProcedures: ["records.changeRequest", "bases.createChangeRequest"],
+  },
+};

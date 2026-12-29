@@ -1,0 +1,69 @@
+{
+  "name": "Entity Signals",
+  "description": "Brand-entity / knowledge-panel readiness checklist",
+  "position": 6,
+  "fields": [
+    {
+      "slug": "signal-id",
+      "name": "Signal ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "label",
+      "name": "Label",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "category",
+      "name": "Category",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "detail",
+      "name": "Detail",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "fix",
+      "name": "Proposed fix",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "readiness-summary",
+      "label": "Show entity/knowledge-panel readiness",
+      "body": "{target}\n\nRead the `vika-seo` skill in this folder, then show me the brand-entity readiness checklist with each signal's present/partial/missing status and the overall readiness score.",
+      "intent": "read-only"
+    },
+    {
+      "key": "resolve-signal",
+      "label": "Mark a readiness signal as fixed",
+      "body": "{target}\n\nRead the `vika-seo` skill in this folder and follow its workflow, then mark the entity signal I name as resolved with the detail of what I did outside the app (for example creating the Wikidata item or adding a sameAs link)."
+    }
+  ]
+}

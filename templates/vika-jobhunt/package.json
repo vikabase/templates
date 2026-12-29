@@ -1,0 +1,13 @@
+{
+  "name": "vika-jobhunt",
+  "private": true,
+  "type": "module",
+  "description": "Trusted scripts for the Vika JobHunt skill: lead import and approved-outreach sending.",
+  "dependencies": {
+    "vikabase-sdk": "1.20.0",
+    "nodemailer": "9.0.3"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

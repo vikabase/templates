@@ -1,0 +1,69 @@
+{
+  "name": "Runbook",
+  "description": "Ordered launch-day timeline",
+  "position": 2,
+  "fields": [
+    {
+      "slug": "step-id",
+      "name": "Step ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "offset",
+      "name": "Offset",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "at",
+      "name": "At",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Owner",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "War-room note",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "review-launch-day-runbook",
+      "label": "Review the launch-day runbook",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-launch` skill in this folder, then show the ordered launch-day timeline — each step's time offset, title, owner, and war-room note — in order."
+    },
+    {
+      "key": "build-runbook",
+      "label": "Build the launch-day runbook",
+      "body": "{target}\n\nRead the `vika-launch` skill in this folder and follow its workflow, then assemble an ordered launch-day runbook (T-60m through T+8h) with an owner and a war-room note per step, based on the channels and assets already in the checklist."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "name": "Categories",
+  "description": "Reusable content categories",
+  "position": 0,
+  "fields": [
+    {
+      "slug": "name",
+      "name": {
+        "en": "Name",
+        "zh-CN": "名称"
+      },
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "slug",
+      "name": {
+        "en": "Slug",
+        "zh-CN": "标识"
+      },
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "locale",
+      "name": {
+        "en": "Locale",
+        "zh-CN": "语言"
+      },
+      "type": "select",
+      "required": true,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "en",
+            "name": "English"
+          },
+          {
+            "id": "zh-CN",
+            "name": "Simplified Chinese"
+          },
+          {
+            "id": "zh-TW",
+            "name": "Traditional Chinese"
+          },
+          {
+            "id": "ja",
+            "name": "Japanese"
+          },
+          {
+            "id": "pt",
+            "name": "Portuguese"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "description",
+      "name": {
+        "en": "Description",
+        "zh-CN": "描述"
+      },
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": {
+        "en": "Updated at",
+        "zh-CN": "更新时间"
+      },
+      "type": "updated_time",
+      "required": false,
+      "position": 4,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all-categories",
+      "name": "All Categories",
+      "type": "table",
+      "config": {
+        "visibleFieldSlugs": [
+          "name",
+          "slug",
+          "locale",
+          "description",
+          "updated-at"
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "name",
+            "direction": "asc"
+          }
+        ]
+      }
+    }
+  ],
+  "agentPrompts": [
+    {
+      "key": "add-category",
+      "label": "Add a new category",
+      "body": "{target}\n\nRead the `vika-cms` skill in this folder and follow its workflow, then add the category I describe with `name`, `slug`, and `locale`, so posts and pages can reference it by record id."
+    },
+    {
+      "key": "list-categories",
+      "intent": "read-only",
+      "label": "What categories exist?",
+      "body": "{target}\n\nRead the `vika-cms` skill in this folder, then list the current categories with their slug and locale, so I can pick the right id for a post or page."
+    }
+  ]
+}

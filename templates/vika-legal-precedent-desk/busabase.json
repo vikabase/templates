@@ -1,0 +1,70 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-legal-precedent-desk",
+  "displayName": {
+    "en": "Vika Legal Precedent Desk",
+    "zh-CN": "Vika 判例研究"
+  },
+  "description": {
+    "en": "Precedent-research desk: internal casebase search, local court-pattern analysis, similar-case packs and citations, packaged as research ready for matter strategy",
+    "zh-CN": "判例研究台：内部案例库检索、地方法院裁判规律分析、类案检索包与引证，整理成可直接用于案件策略的研究成果。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "legal",
+    "risk:local-write",
+    "industry:legal",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "legal",
+    "schemaVersion": 1,
+    "airapp": "vika-legal-precedent-desk-app",
+    "tags": [
+      "legal",
+      "risk:local-write",
+      "industry:legal",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/checks.webp",
+      "assets/screenshots/entities.webp",
+      "assets/screenshots/needs-review.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/workbench.webp"
+    ],
+    "video": "assets/recordings/vika-legal-precedent-desk-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/checks-zh-CN.webp",
+          "assets/screenshots/entities-zh-CN.webp",
+          "assets/screenshots/needs-review-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/workbench-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Research Packs and flag what needs my attention.",
+      "Research precedents for this legal question and package the most similar cases with citations."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-legal-precedent-desk-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-legal-precedent-desk-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-legal-precedent-desk.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

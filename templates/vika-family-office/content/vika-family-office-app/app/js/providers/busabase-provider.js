@@ -1,0 +1,237 @@
+import {
+  inspectProvisionedResources,
+  provisionDeclaredResources,
+  createAirAppRecords,
+} from "../../vendor/vikabase-airapp.js";
+import { createRuntimeClient } from "../busabase-client.js";
+import { appConfig } from "../config.js?v=0.1.0";
+import { buildSnapshot, computeInsights } from "../office-model.js?v=0.1.0";
+
+const allowedReads = new Set(appConfig.permissions.readProcedures);
+const allowedSetup = new Set(appConfig.permissions.setupProcedures);
+const BROWSED_KEYS = ["entities"];
+
+const normalizeFields = (fields) =>
+  Object.fromEntries(Object.entries(fields || {}).map(([slug, value]) => [slug.replaceAll("-", "_"), value]));
+
+let runtimeClient;
+let runtimeBases = new Map();
+let pendingSetupError = "";
+
+async function ensureResources() {
+  runtimeClient = runtimeClient || createRuntimeClient();
+  if (!allowedReads.has("nodes.list") || !allowedReads.has("nodes.get")) {
+    throw new Error("PROCEDURE_DENIED: nodes.list/nodes.get");
+  }
+  let resources = await inspectProvisionedResources(runtimeClient, appConfig);
+  if (resources.folder && resources.missing.length === 0 && resources.repairs.length) {
+    if (!allowedReads.has("bases.get") || !allowedSetup.has("nodes.updateMetadata")) {
+      throw new Error("PROCEDURE_DENIED: bases.get/nodes.updateMetadata");
+    }
+    resources = await provisionDeclaredResources(runtimeClient, appConfig);
+  }
+  if (!resources.folder || resources.missing.length) {
+    if (pendingSetupError) throw new Error(pendingSetupError);
+    const names = resources.missing.map((base) => base.name).join(", ");
+    throw new Error(`SETUP_REQUIRED: ${names || appConfig.folder.name}`);
+  }
+  pendingSetupError = "";
+  runtimeBases = new Map(resources.bases.map((base) => [base.key, base]));
+  return resources;
+}
+
+function base(key) {
+  const declared = runtimeBases.get(key);
+  if (!declared) throw new Error(`SETUP_REQUIRED: ${key}`);
+  return declared;
+}
+
+const initialCursors = new Map();
+
+// Record reads go through the SDK's helper, bound to this app's client.
+const sdkRecords = () => createAirAppRecords(runtimeClient, { appId: appConfig.appId });
+
+async function readPage(key, cursor) {
+  if (!allowedReads.has("records.list")) throw new Error("PROCEDURE_DENIED: records.list");
+  const declared = base(key);
+  const page = await sdkRecords().readPage({
+    baseId: declared.baseId,
+    limit: declared.readLimit,
+    cursor,
+  });
+  const rows = page.records.map((record) => ({
+    ...normalizeFields(record.fields),
+    __recordId: record.id,
+    __headCommitId: record.headCommitId || record.headCommit?.id,
+  }));
+  return { rows, nextCursor: page.nextCursor };
+}
+
+async function readPageRows(key) {
+  const page = await readPage(key);
+  initialCursors.set(key, page.nextCursor);
+  return page.rows;
+}
+
+async function countRecords(key, filters) {
+  if (!allowedReads.has("records.count")) return null;
+  try {
+    const { total } = await runtimeClient.records.count({
+      baseId: base(key).baseId,
+      ...(filters ? { filters } : {}),
+    });
+    return total;
+  } catch {
+    return null;
+  }
+}
+
+async function readSettingsRows() {
+  const rows = await readPageRows("settings");
+  return new Map(rows.map((row) => [row.record_id || row.kind, row]));
+}
+
+function parsePayload(value) {
+  if (!value) return {};
+  try {
+    const parsed = JSON.parse(String(value));
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function normalizeEntityRow(row = {}) {
+  return {
+    entity_id: row.entity_id || "",
+    name: row.name || row.entity_id || "",
+    type: row.type || "INDIVIDUAL",
+    member: row.member || "",
+  };
+}
+
+export const busabaseProvider = {
+  kind: "busabase",
+
+  async getState() {
+    await ensureResources();
+    initialCursors.clear();
+    const recordCountsPromise = Promise.all(BROWSED_KEYS.map((key) => countRecords(key)));
+    // Entities and holdings are the page itself; accounts and settings are side
+    // reads. A denied or failed side read degrades to a stated warning (an
+    // "Unassigned" institution, USD with 1:1 FX) instead of failing the page.
+    const sideWarnings = [];
+    const sideRead = (promise, fallback, message) =>
+      promise.catch((error) => {
+        sideWarnings.push({
+          id: `side-read-${message}`,
+          severity: "warning",
+          message: `Could not read ${message}.`,
+          detail: error instanceof Error ? error.message : String(error),
+        });
+        return fallback;
+      });
+    const [entityRows, accountRows, holdingRows, settings] = await Promise.all([
+      readPageRows("entities"),
+      sideRead(readPageRows("accounts"), [], "Accounts"),
+      readPageRows("holdings"),
+      sideRead(readSettingsRows(), new Map(), "Settings (base currency, FX rates)"),
+    ]);
+
+    const entities = entityRows.map(normalizeEntityRow);
+    const accounts = accountRows.map((row) => ({
+      account_id: row.account_id || "",
+      entity_id: row.entity_id || "",
+      institution: row.institution || "Unassigned",
+      account_type: row.account_type || "",
+      currency: row.currency || "USD",
+      display_name: row.display_name || "",
+      as_of: row.as_of || "",
+    }));
+    const holdings = holdingRows.map((row) => ({
+      holding_id: row.holding_id || "",
+      entity_id: row.entity_id || "",
+      account_id: row.account_id || "",
+      symbol: row.symbol || "",
+      name: row.name || row.symbol || row.holding_id || "",
+      asset_class: row.asset_class || "CASH",
+      quantity: Number(row.quantity) || 0,
+      cost_basis: Number(row.cost_basis) || 0,
+      market_value: Number(row.market_value) || 0,
+      currency: row.currency || "USD",
+      as_of: row.as_of || "",
+    }));
+
+    const metaRow = settings.get("office-meta") || {};
+    const meta = parsePayload(metaRow.payload);
+    const base_currency = meta.base_currency || "USD";
+    const fx_rates = meta.fx_rates && typeof meta.fx_rates === "object" ? meta.fx_rates : { USD: 1 };
+    const target_allocation =
+      meta.target_allocation && typeof meta.target_allocation === "object" ? meta.target_allocation : undefined;
+
+    const onboardingRow = settings.get("onboarding") || {};
+    const onboarding = parsePayload(onboardingRow.payload);
+
+    const snapshot = buildSnapshot({
+      snapshot_id: `fo-${Date.now()}`,
+      generated_at: new Date().toISOString(),
+      base_currency,
+      fx_rates,
+      entities,
+      accounts,
+      holdings,
+      source: "vika-family-office",
+      warnings: sideWarnings,
+    });
+    snapshot.insights = computeInsights(snapshot, target_allocation);
+
+    const recordCounts = await recordCountsPromise;
+    return {
+      app: "vika-family-office",
+      demo: false,
+      data_provider: "busabase",
+      // Totals and allocations are sums over the loaded holdings page; when more
+      // holdings exist the UI labels those sums as partial.
+      partial: { holdings: Boolean(initialCursors.get("holdings")) },
+      pagination: Object.fromEntries(BROWSED_KEYS.map((key) => [key, initialCursors.get(key) || null])),
+      totals: Object.fromEntries(BROWSED_KEYS.map((key, index) => [key, recordCounts[index]])),
+      onboarding: { completed: Boolean(onboarding.completed), ...onboarding },
+      config_summary: {
+        config_path: "busabase:base/vika-family-office-settings",
+        is_example: false,
+        base_currency,
+        fx_rates,
+        entities: entities.map((entity) => ({
+          entity_id: entity.entity_id,
+          name: entity.name,
+          type: entity.type,
+          member: entity.member,
+        })),
+        institutions: [...new Set(accounts.map((account) => account.institution))],
+      },
+      lock: null,
+      snapshot,
+    };
+  },
+
+  async fetchPage(key, cursor) {
+    await ensureResources();
+    const page = await readPage(key, cursor);
+    return { ...page, rows: key === "entities" ? page.rows.map(normalizeEntityRow) : page.rows };
+  },
+
+  async provisionResources() {
+    if (!allowedSetup.has("nodes.createChangeRequest") || !allowedSetup.has("nodes.updateMetadata")) {
+      throw new Error("PROCEDURE_DENIED: nodes.createChangeRequest/nodes.updateMetadata");
+    }
+    const client = runtimeClient || createRuntimeClient();
+    try {
+      return await provisionDeclaredResources(client, appConfig);
+    } catch (error) {
+      if (String(error?.message || error).startsWith("SETUP_PENDING:")) {
+        pendingSetupError = String(error.message);
+      }
+      throw error;
+    }
+  },
+};

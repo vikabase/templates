@@ -1,0 +1,19 @@
+{
+  "name": "vika-product-hub",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Product Hub: a product & certification hub for export/trade sellers, with a certificate-expiry tracker and an approval-gated review queue.",
+  "scripts": {
+    "ingest": "node scripts/ingest_products.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "sync-content": "node scripts/sync-content.mjs",
+    "app:check": "pnpm --dir content/vika-product-hub-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Crews",
+  "description": "Crews that tickets can be dispatched to",
+  "position": 0,
+  "fields": [
+    {
+      "slug": "crew-id",
+      "name": "Crew ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "Name",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "skills",
+      "name": "Skills",
+      "type": "longtext",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "members",
+      "name": "Members",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "contact-env",
+      "name": "Contact env",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "active",
+      "name": "Active",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "crew-roster",
+      "label": "Show the crew roster",
+      "body": "{target}\n\nRead the `vika-tickets` skill in this folder, then show me the crews, their skills, and current ticket load.",
+      "intent": "read-only"
+    },
+    {
+      "key": "add-crew",
+      "label": "Add a new crew",
+      "body": "{target}\n\nRead the `vika-tickets` skill in this folder and follow its workflow, then add a new crew — name, skills, and which env var holds their contact."
+    }
+  ]
+}

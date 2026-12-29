@@ -1,0 +1,25 @@
+{
+  "name": "vika-office-cashier-airapp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "check": "node scripts/check.mjs && node --test",
+    "test": "node --test",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:sdk": "node scripts/vendor.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.2",
+    "vikabase-sdk": "1.20.0",
+    "hono": "4.13.10",
+    "lucide": "1.48.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "esbuild-wasm": "0.28.1",
+    "typescript": "5.9.3"
+  }
+}

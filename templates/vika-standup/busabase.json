@@ -1,0 +1,68 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-standup",
+  "displayName": {
+    "en": "Vika Standup",
+    "zh-CN": "Vika 站会看板"
+  },
+  "description": {
+    "en": "Team standup board: check-ins, blockers, and missing-check-in reminders",
+    "zh-CN": "团队站会看板：打卡动态、阻塞项，以及漏打卡提醒。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "comms",
+    "risk:local-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "comms",
+    "schemaVersion": 1,
+    "airapp": "vika-standup-app",
+    "tags": [
+      "comms",
+      "risk:local-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/blockers.webp",
+      "assets/screenshots/history.webp",
+      "assets/screenshots/members.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/reminders.webp"
+    ],
+    "video": "assets/recordings/vika-standup-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/blockers-zh-CN.webp",
+          "assets/screenshots/history-zh-CN.webp",
+          "assets/screenshots/members-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/reminders-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Members and flag what needs my attention.",
+      "Collect today's updates and show me the open blockers."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-standup-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-standup-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-standup.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

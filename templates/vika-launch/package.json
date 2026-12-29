@@ -1,0 +1,17 @@
+{
+  "name": "vika-launch",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Launch VikaBase Cloud skill and trusted launch-handoff operator.",
+  "scripts": {
+    "execute": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-launch-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

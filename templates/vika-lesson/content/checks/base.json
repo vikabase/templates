@@ -1,0 +1,85 @@
+{
+  "name": "Checks",
+  "description": "Per-plan, per-rule compliance check results",
+  "position": 2,
+  "fields": [
+    {
+      "slug": "check-id",
+      "name": "Check ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "plan-id",
+      "name": "Plan ID",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "rule-id",
+      "name": "Rule ID",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "severity",
+      "name": "Severity",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "result",
+      "name": "Result",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "evidence",
+      "name": "Evidence",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "judged-by",
+      "name": "Judged by",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "checked-at",
+      "name": "Checked at",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "judge-agent-review-checks",
+      "label": "Judge the curriculum-alignment checks",
+      "body": "{target}\n\nRead the `vika-lesson` skill in this folder and follow its workflow, then judge the checks marked agent_review for the plan I name by comparing its objectives against the cited curriculum refs, and deliver your verdicts."
+    },
+    {
+      "key": "plan-failures",
+      "label": "What's failing for this plan?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-lesson` skill in this folder, then show me every warn/fail compliance result for the plan I name, with the rule, severity, and evidence snippet."
+    }
+  ]
+}

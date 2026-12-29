@@ -1,0 +1,72 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-pr-review",
+  "displayName": {
+    "en": "Vika PR Review",
+    "zh-CN": "Vika PR审查"
+  },
+  "description": {
+    "en": "GitHub pull request review desk backed by the gh CLI",
+    "zh-CN": "基于 gh CLI 的 GitHub Pull Request 审查台。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "platform",
+    "risk:gated-write",
+    "surface:busabase",
+    "surface:github"
+  ],
+  "template": {
+    "category": "platform",
+    "schemaVersion": 1,
+    "airapp": "vika-pr-review-app",
+    "tags": [
+      "platform",
+      "risk:gated-write",
+      "surface:busabase",
+      "surface:github"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/blocked-security.webp",
+      "assets/screenshots/needs-review.webp",
+      "assets/screenshots/needs-test.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/ready.webp",
+      "assets/screenshots/tested.webp"
+    ],
+    "video": "assets/recordings/vika-pr-review-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/blocked-security-zh-CN.webp",
+          "assets/screenshots/needs-review-zh-CN.webp",
+          "assets/screenshots/needs-test-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/ready-zh-CN.webp",
+          "assets/screenshots/tested-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Reviews and flag what needs my attention.",
+      "Open Vika PR Review and show me the items that need review."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-pr-review-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-pr-review-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-pr-review.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

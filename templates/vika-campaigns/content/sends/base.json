@@ -1,0 +1,218 @@
+{
+  "name": "Sends",
+  "description": "Campaign/newsletter/sequence sends under human review",
+  "position": 1,
+  "fields": [
+    {
+      "slug": "send-id",
+      "name": "Send ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "ref",
+      "name": "Ref",
+      "type": "number",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "type",
+      "name": "Type",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "phase",
+      "name": "Phase",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "from-identity-id",
+      "name": "From identity",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "subject",
+      "name": "Subject",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "preview-text",
+      "name": "Preview text",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "segment-id",
+      "name": "Segment",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "audience-size",
+      "name": "Audience size",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "proposed-action",
+      "name": "Proposed action",
+      "type": "text",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "risk",
+      "name": "Risk",
+      "type": "text",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "send-at",
+      "name": "Send at",
+      "type": "text",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "deliverability",
+      "name": "Deliverability",
+      "type": "longtext",
+      "required": false,
+      "position": 13,
+      "options": {}
+    },
+    {
+      "slug": "subject-variants",
+      "name": "Subject A/B variants",
+      "type": "longtext",
+      "required": false,
+      "position": 14,
+      "options": {}
+    },
+    {
+      "slug": "chosen-variant",
+      "name": "Chosen variant",
+      "type": "text",
+      "required": false,
+      "position": 15,
+      "options": {}
+    },
+    {
+      "slug": "reason",
+      "name": "Reason",
+      "type": "longtext",
+      "required": false,
+      "position": 16,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Body",
+      "type": "longtext",
+      "required": false,
+      "position": 17,
+      "options": {}
+    },
+    {
+      "slug": "target-addresses",
+      "name": "Explicit target addresses",
+      "type": "longtext",
+      "required": false,
+      "position": 18,
+      "options": {}
+    },
+    {
+      "slug": "performance",
+      "name": "Performance",
+      "type": "longtext",
+      "required": false,
+      "position": 19,
+      "options": {}
+    },
+    {
+      "slug": "quality-gate",
+      "name": "Quality gate (EQS)",
+      "type": "longtext",
+      "required": false,
+      "position": 20,
+      "options": {}
+    },
+    {
+      "slug": "created-at",
+      "name": "Created at",
+      "type": "text",
+      "required": false,
+      "position": 21,
+      "options": {}
+    },
+    {
+      "slug": "decision-note",
+      "name": "Decision note",
+      "type": "longtext",
+      "required": false,
+      "position": 22,
+      "options": {}
+    },
+    {
+      "slug": "decided-at",
+      "name": "Decided at",
+      "type": "text",
+      "required": false,
+      "position": 23,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "draft-send",
+      "label": "Draft a new campaign, newsletter, or sequence step",
+      "body": "{target}\n\nRead the `vika-campaigns` skill in this folder and follow its workflow, then draft the send I describe into this queue with status \"needs_review\", the correct type and SEND phase, subject/preview/body, the target segment, and run the email-quality-auditor gate to attach its EQS score and SHIP/FIX/BLOCK verdict. Never mark it approved or scheduled yourself \u2014 that is a human decision."
+    },
+    {
+      "key": "revise-after-feedback",
+      "label": "Revise a send that got changes requested",
+      "body": "{target}\n\nRead the `vika-campaigns` skill in this folder, then revise the send I name per its review comment, re-run the quality gate, and set it back to \"needs_review\"."
+    },
+    {
+      "key": "review-queue-status",
+      "label": "What is waiting for review right now?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-campaigns` skill in this folder, then show me the sends waiting for review, grouped by SEND phase, with their quality-gate verdict and deliverability risk. Flag any that are BLOCK or high risk."
+    }
+  ]
+}

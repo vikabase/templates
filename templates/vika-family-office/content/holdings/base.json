@@ -1,0 +1,109 @@
+{
+  "name": "Holdings",
+  "description": "Individual holdings across every account",
+  "agentPrompts": [
+    {
+      "key": "record-holding",
+      "label": "Import or record a holding",
+      "body": "{target}\n\nRead the `vika-family-office` skill in this folder and follow its workflow, then record the holding I describe — symbol, asset class, quantity, cost basis, market value, and currency, linked to its account and entity. Write it through the trusted `scripts/import_csv.mjs` process, never a direct Base write."
+    },
+    {
+      "key": "allocation-by-asset-class",
+      "label": "What's our current allocation by asset class?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-family-office` skill in this folder, then consolidate the holdings by asset class into the base currency and show me the weight of each. Flag any holding that is unpriced or missing an FX rate instead of inventing a value."
+    }
+  ],
+  "position": 2,
+  "fields": [
+    {
+      "slug": "holding-id",
+      "name": "Holding ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "entity-id",
+      "name": "Entity ID",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "account-id",
+      "name": "Account ID",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "symbol",
+      "name": "Symbol",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "Name",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "asset-class",
+      "name": "Asset class",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "quantity",
+      "name": "Quantity",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "cost-basis",
+      "name": "Cost basis",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "market-value",
+      "name": "Market value",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "currency",
+      "name": "Currency",
+      "type": "text",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "as-of",
+      "name": "As of",
+      "type": "text",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": []
+}

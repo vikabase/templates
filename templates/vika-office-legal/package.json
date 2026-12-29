@@ -1,0 +1,10 @@
+{
+  "name": "vika-office-legal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "npm --prefix content/vika-office-legal-app run typecheck",
+    "check": "node scripts/sync-content.mjs --check && npm --prefix content/vika-office-legal-app run check",
+    "sync": "node scripts/sync-content.mjs"
+  }
+}

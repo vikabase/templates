@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika CLM"
+  short_description: "Lightweight contract lifecycle desk"
+  default_prompt: "Use $vika-clm to open my lightweight contract lifecycle desk."

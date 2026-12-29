@@ -1,0 +1,68 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-mv",
+  "displayName": {
+    "en": "Vika Music Video",
+    "zh-CN": "Vika 音乐视频"
+  },
+  "description": {
+    "en": "Music-video workspace: song, concept, cast reference cards, and storyboard shots",
+    "zh-CN": "音乐视频制作工作台：歌曲、创意概念、演员参考卡与分镜镜头。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "production",
+    "risk:local-write",
+    "surface:busabase",
+    "surface:moonrouter"
+  ],
+  "template": {
+    "category": "production",
+    "schemaVersion": 1,
+    "airapp": "vika-mv-app",
+    "tags": [
+      "production",
+      "risk:local-write",
+      "surface:busabase",
+      "surface:moonrouter"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/cast.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/song.webp",
+      "assets/screenshots/storyboard.webp"
+    ],
+    "video": "assets/recordings/vika-mv-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/cast-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/song-zh-CN.webp",
+          "assets/screenshots/storyboard-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Project and flag what needs my attention.",
+      "Which storyboard shots still need images or videos?"
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-mv-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-mv-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-mv.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

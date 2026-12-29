@@ -1,0 +1,69 @@
+{
+  "name": "业务联系人",
+  "description": "Public business contact candidates for each target account, each with provenance and confidence",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "show-contacts",
+      "label": "Who's the contact for this company?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-sales-outreach` skill in this folder, then show me the public business contact(s) on file for the company I name, with source URL and confidence."
+    },
+    {
+      "key": "correct-contact",
+      "label": "Correct a contact's name or role",
+      "body": "{target}\n\nRead the `vika-sales-outreach` skill in this folder, then update the contact name or role I verified for the lead I name, keeping the same public source URL — never invent or guess a new email address."
+    }
+  ],
+  "fields": [
+    {
+      "slug": "email",
+      "name": "邮箱",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "company-key",
+      "name": "所属公司",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "contact-name",
+      "name": "联系人",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "role",
+      "name": "业务角色",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "source-url",
+      "name": "来源链接",
+      "type": "text",
+      "required": true,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "confidence",
+      "name": "置信度",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": []
+}

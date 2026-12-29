@@ -1,0 +1,61 @@
+{
+  "name": "设置",
+  "description": "Operator profile, pipeline config, channels, and the agent lock",
+  "position": 5,
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "记录 ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "类型",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "名称",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "payload",
+      "name": "内容",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "更新时间",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "update-crm-profile",
+      "label": "Update the CRM profile",
+      "body": "{target}\n\nRead the `vika-crm` skill in this folder and follow its workflow, then update the operator profile, pipeline stages, or channel settings with the details I give you. Never ask me to paste secret values into chat."
+    },
+    {
+      "key": "check-setup-readiness",
+      "label": "Is the CRM set up and ready?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-crm` skill in this folder, then check the settings and tell me what onboarding is still missing before real CRM work can start."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "name": "Labor contracts",
+  "description": "Track employee contract dates, originals and renewal responsibility.",
+  "position": 1,
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Contract",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "employee-code",
+      "name": "Employee reference",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "HR owner",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "starts",
+      "name": "Starts on",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "expires",
+      "name": "Ends on",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Contract status",
+      "type": "select",
+      "required": false,
+      "position": 5,
+      "options": {
+        "choices": [
+          {
+            "id": "signed",
+            "name": "Signed"
+          },
+          {
+            "id": "renewal",
+            "name": "Renewal due"
+          },
+          {
+            "id": "unsigned",
+            "name": "Signature pending"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "notes",
+      "name": "Original and renewal notes",
+      "type": "longtext",
+      "required": false,
+      "position": 6,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "Labor contracts",
+      "description": "Track employee contract dates, originals and renewal responsibility.",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "expires",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "employee-code",
+          "owner",
+          "expires",
+          "status"
+        ]
+      }
+    },
+    {
+      "slug": "review",
+      "name": "Priority queue",
+      "description": "Focus on the renewal state",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "renewal"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "expires",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "employee-code",
+          "owner",
+          "expires",
+          "status"
+        ]
+      }
+    }
+  ],
+  "agentPrompts": [
+    {
+      "key": "scenario-1",
+      "label": {
+        "en": "Prepare contract renewals for the next 60 days",
+        "zh-CN": "整理未来 60 天的劳动合同续签"
+      },
+      "intent": "read-only",
+      "body": {
+        "en": "Read the vika-office-hr skill in this folder and follow its workflow.\n\n{target}\n\nPrepare contract renewals for the next 60 days. Identify evidence gaps and draft proposed changes only when requested.",
+        "zh-CN": "先阅读本文件夹的 vika-office-hr Skill，遵循其流程。\n\n{target}\n\n整理未来 60 天的劳动合同续签。指出证据缺口，只有用户要求时才拟定变更申请。"
+      }
+    },
+    {
+      "key": "scenario-2",
+      "label": {
+        "en": "Find labor contracts lacking signed originals",
+        "zh-CN": "找出缺少签署原件的劳动合同"
+      },
+      "intent": "read-only",
+      "body": {
+        "en": "Read the vika-office-hr skill in this folder and follow its workflow.\n\n{target}\n\nFind labor contracts lacking signed originals. Identify evidence gaps and draft proposed changes only when requested.",
+        "zh-CN": "先阅读本文件夹的 vika-office-hr Skill，遵循其流程。\n\n{target}\n\n找出缺少签署原件的劳动合同。指出证据缺口，只有用户要求时才拟定变更申请。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "name": "联系人",
+  "description": "People, their relationship strength, and next follow-up",
+  "position": 1,
+  "fields": [
+    {
+      "slug": "contact-id",
+      "name": "联系人 ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "姓名",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "company-id",
+      "name": "所属公司",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "role",
+      "name": "职位",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "email",
+      "name": "邮箱",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "relationship",
+      "name": "关系强度",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "tags",
+      "name": "标签",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "last-touch-at",
+      "name": "最近联系时间",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "next-followup-at",
+      "name": "下次跟进日期",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "agent-notes",
+      "name": "Agent 备注",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "channels",
+      "name": "触达渠道",
+      "type": "text",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "add-or-update-contact",
+      "label": "Add or update a contact",
+      "body": "{target}\n\nRead the `vika-crm` skill in this folder and follow its workflow, then add or update the contact I describe, reusing the canonical `company-id` for the company link rather than writing its display name, and set relationship strength and next follow-up date if I gave them."
+    },
+    {
+      "key": "log-relationship-touch",
+      "label": "Log that I touched base with a contact",
+      "body": "{target}\n\nRead the `vika-crm` skill in this folder, then update the contact I name with today as `last-touch-at`, and set `next-followup-at` and `agent-notes` from what I tell you."
+    },
+    {
+      "key": "contacts-needing-followup",
+      "label": "Who is due for a follow-up?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-crm` skill in this folder, then list the contacts whose `next-followup-at` has passed or is coming up soon, with their relationship strength and company."
+    }
+  ]
+}

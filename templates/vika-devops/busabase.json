@@ -1,0 +1,70 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-devops",
+  "displayName": {
+    "en": "Vika DevOps",
+    "zh-CN": "Vika 运维台"
+  },
+  "description": {
+    "en": "Product-fleet ops desk: service health, SSL, domain and key expiries, cloud spend, and agent-proposed fixes with the evidence and plan for each",
+    "zh-CN": "产品矩阵运维台：服务健康状态、SSL/域名/密钥到期提醒、云服务开销，以及 Agent 提出的修复动作（附证据与执行计划）。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "platform",
+    "risk:gated-write",
+    "surface:busabase",
+    "surface:sendgrid"
+  ],
+  "template": {
+    "category": "platform",
+    "schemaVersion": 1,
+    "airapp": "vika-devops-app",
+    "tags": [
+      "platform",
+      "risk:gated-write",
+      "surface:busabase",
+      "surface:sendgrid"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/actions.webp",
+      "assets/screenshots/expiries.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/services.webp",
+      "assets/screenshots/spend.webp"
+    ],
+    "video": "assets/recordings/vika-devops-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/actions-zh-CN.webp",
+          "assets/screenshots/expiries-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/services-zh-CN.webp",
+          "assets/screenshots/spend-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Services and flag what needs my attention.",
+      "Run the checks that are due and tell me what is down, expiring or overspending."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-devops-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-devops-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-devops.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-brand",
+  "displayName": {
+    "en": "Vika Brand",
+    "zh-CN": "Vika 品牌叙事"
+  },
+  "description": {
+    "en": "Brand-narrative single source of truth built on the TALE discipline",
+    "zh-CN": "基于 TALE 方法构建的品牌叙事唯一信源。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "marketing",
+    "risk:local-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "marketing",
+    "schemaVersion": 1,
+    "airapp": "vika-brand-app",
+    "tags": [
+      "marketing",
+      "risk:local-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/drift.webp",
+      "assets/screenshots/narrative.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/stories.webp"
+    ],
+    "video": "assets/recordings/vika-brand-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/drift-zh-CN.webp",
+          "assets/screenshots/narrative-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/stories-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Narrative Items and flag what needs my attention.",
+      "Show me the message house and where our channels have drifted off-brand."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-brand-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-brand-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-brand.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

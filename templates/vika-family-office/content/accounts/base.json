@@ -1,0 +1,77 @@
+{
+  "name": "Accounts",
+  "description": "Custodian/institution accounts held by each entity",
+  "agentPrompts": [
+    {
+      "key": "add-account",
+      "label": "Add a custodian account",
+      "body": "{target}\n\nRead the `vika-family-office` skill in this folder and follow its workflow, then add the account I describe — institution, account type, currency, and the entity it belongs to. Write it through the trusted import process, never a direct Base write."
+    },
+    {
+      "key": "accounts-by-institution",
+      "label": "Which institutions hold our assets?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-family-office` skill in this folder, then show me the accounts grouped by custodian/institution, with their currency and the entity each belongs to."
+    }
+  ],
+  "position": 1,
+  "fields": [
+    {
+      "slug": "account-id",
+      "name": "Account ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "entity-id",
+      "name": "Entity ID",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "institution",
+      "name": "Institution",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "account-type",
+      "name": "Account type",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "currency",
+      "name": "Currency",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "display-name",
+      "name": "Display name",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "as-of",
+      "name": "As of",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    }
+  ],
+  "views": []
+}

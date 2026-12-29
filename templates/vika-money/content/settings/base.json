@@ -1,0 +1,61 @@
+{
+  "name": "Settings",
+  "description": "Configured accounts, onboarding marker, and the agent lock",
+  "position": 4,
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "Record ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "Name",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "payload",
+      "name": "Payload",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "Updated at",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "setup-account-connections",
+      "label": "Set up account connections",
+      "body": "{target}\n\nRead the `vika-money` skill in this folder and follow its workflow, then walk me through provider, display name, business/entity, currency, and account grouping for the accounts I want connected, and record the env-var names holding the API keys — never a secret value."
+    },
+    {
+      "key": "show-money-setup",
+      "label": "Show me the current setup",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-money` skill in this folder, then summarize the configured accounts and onboarding state from this settings row, without exposing any secret values."
+    }
+  ]
+}

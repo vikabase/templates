@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika LinkedIn Desk"
+  short_description: "LinkedIn outreach desk: agent-triaged DMs, approved replies, logged conversations, compounding experience"
+  default_prompt: "Use $vika-linkedin-desk to run today's LinkedIn triage and show me the replies waiting for my approval."

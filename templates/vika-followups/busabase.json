@@ -1,0 +1,50 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-followups",
+  "displayName": {
+    "en": "Vika Follow-ups",
+    "zh-CN": "Vika 跟进提醒"
+  },
+  "description": {
+    "en": "Post-meeting follow-up reminders: who to follow up with, what for, and when it's due — open it and see today's to-dos.",
+    "zh-CN": "会后跟进提醒：谁、跟进什么事、什么时候该完成，打开就看到今天该做什么"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "followups",
+    "reminder"
+  ],
+  "template": {
+    "category": "productivity",
+    "schemaVersion": 1,
+    "airapp": "vika-followups-app",
+    "tags": [
+      "followups",
+      "reminder"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/today.webp"
+    ],
+    "video": "assets/recordings/vika-followups-intro.mp4",
+    "agentPrompts": [
+      "Log a follow-up: who to follow up with, and what about.",
+      "Who do I need to follow up with today, and about what?"
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-followups-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-followups-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-followups.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

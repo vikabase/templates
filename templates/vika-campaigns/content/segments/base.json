@@ -1,0 +1,53 @@
+{
+  "name": "Segments",
+  "description": "Audience segments and their size",
+  "position": 0,
+  "fields": [
+    {
+      "slug": "segment-id",
+      "name": "Segment ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "Name",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "description",
+      "name": "Description",
+      "type": "longtext",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "audience-size",
+      "name": "Audience size",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "build-or-refresh-segment",
+      "label": "Build or refresh an audience segment",
+      "body": "{target}\n\nRead the `vika-campaigns` skill in this folder and follow its workflow, then build (or refresh the size and description of) the audience segment I describe, so it can be used to target a send."
+    },
+    {
+      "key": "segment-overview",
+      "label": "What segments do we have?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-campaigns` skill in this folder, then list the current audience segments with their description and audience size."
+    }
+  ]
+}

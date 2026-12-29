@@ -1,0 +1,46 @@
+{
+  "name": "Days",
+  "description": "One row per recorded standup day: digest paragraph and who is on leave",
+  "position": 1,
+  "fields": [
+    {
+      "slug": "date",
+      "name": "Date",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "digest",
+      "name": "Digest",
+      "type": "longtext",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "on-leave",
+      "name": "On leave",
+      "type": "longtext",
+      "required": false,
+      "position": 2,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "digest-history",
+      "label": "Show recent daily digests",
+      "body": "{target}\n\nRead the `vika-standup` skill in this folder, then show me the recent daily digests and who was marked on leave each day.",
+      "intent": "read-only"
+    },
+    {
+      "key": "day-detail",
+      "label": "Show a specific day's board",
+      "body": "{target}\n\nRead the `vika-standup` skill in this folder, then show me the full standup board for the date I name, in the same layout as today's board.",
+      "intent": "read-only"
+    }
+  ]
+}

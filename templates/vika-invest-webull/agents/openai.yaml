@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika Invest (Webull)"
+  short_description: "VikaBase-backed, read-only Webull portfolio dashboard"
+  default_prompt: "Use $vika-invest-webull to open my Webull portfolio app and review my holdings."

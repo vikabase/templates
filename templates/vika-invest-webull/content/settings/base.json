@@ -1,0 +1,62 @@
+{
+  "name": "Settings",
+  "description": "Sanitized config summary (no secrets) and onboarding marker, written by the trusted sync script",
+  "position": 2,
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "Record ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "Name",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "payload",
+      "name": "Payload",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "Updated at",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "connection-status",
+      "label": "Check connection and onboarding status",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-invest-webull` skill in this folder and follow its workflow, then show the sanitized config summary — data provider, Webull region and base URL, credential-readiness booleans, and onboarding state. Never reveal or ask for secret values; the App Key and App Secret live only in local env files read by the trusted sync script."
+    },
+    {
+      "key": "how-to-connect",
+      "label": "How do I connect my Webull account?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-invest-webull` skill in this folder and follow its workflow, then walk me through connecting Webull: getting an OpenAPI App Key and App Secret from Webull's OpenAPI Portal, and which non-secret setup fields (region, base URL, base currency, account allowlist, env var names) still need to be filled in. Never ask me to paste secret values into chat."
+    }
+  ]
+}

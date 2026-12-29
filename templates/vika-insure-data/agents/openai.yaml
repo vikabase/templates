@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika Insure Data"
+  short_description: "Insurance files, QA, news, and feedback workspace"
+  default_prompt: "Use $vika-insure-data to open my insurance data workspace."

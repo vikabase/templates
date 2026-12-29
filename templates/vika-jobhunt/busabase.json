@@ -1,0 +1,82 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-jobhunt",
+  "displayName": {
+    "en": "Vika Job Hunt",
+    "zh-CN": "Vika 求职档案"
+  },
+  "description": {
+    "en": "Job-search profile, target companies, and outreach state",
+    "zh-CN": "求职档案、目标公司与触达进度追踪。"
+  },
+  "version": "0.1.5",
+  "license": "MIT",
+  "tags": [
+    "comms",
+    "risk:gated-write",
+    "surface:busabase",
+    "surface:smtp"
+  ],
+  "template": {
+    "category": "comms",
+    "schemaVersion": 4,
+    "airapp": "vika-jobhunt-app",
+    "tags": [
+      "comms",
+      "risk:gated-write",
+      "surface:busabase",
+      "surface:smtp"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/blocked.webp",
+      "assets/screenshots/mobile-detail.webp",
+      "assets/screenshots/mobile-list.webp",
+      "assets/screenshots/profile.webp",
+      "assets/screenshots/sent.webp",
+      "assets/screenshots/to-send.webp"
+    ],
+    "video": "assets/recordings/vika-jobhunt-intro.mp4",
+    "agentPrompts": [
+      "Summarize my job-search profile and flag what needs my attention.",
+      "Find new target companies that fit my profile and draft a tailored email for each."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "vaultNamespace": "vika-jobhunt",
+    "secrets": [
+      {
+        "key": "SMTP_HOST",
+        "description": "SMTP server host for the job seeker's own mailbox",
+        "required": true
+      },
+      {
+        "key": "SMTP_PORT",
+        "description": "SMTP port; 465 implies implicit TLS",
+        "required": true
+      },
+      {
+        "key": "SMTP_USER",
+        "description": "SMTP username, usually the sender address itself",
+        "required": true
+      },
+      {
+        "key": "SMTP_PASS",
+        "description": "SMTP app password / authorization code. Never an account password",
+        "required": true
+      }
+    ],
+    "videos": [
+      {
+        "src": "assets/recordings/vika-jobhunt-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-jobhunt-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-jobhunt.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

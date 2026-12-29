@@ -1,0 +1,4 @@
+{
+  "name": "Vika Insure Data",
+  "description": "Insurance-industry App-in-Skill for read-only data governance, backed by an operator-provisioned VikaBase workspace (one Drive node for the file drive plus four Bases for QA pairs, featured information, insurer notices, and user feedback) and trusted export/restore/PDF-text-backfill scripts. Use when the user invokes $vika-insure-data or /vika-insure-data, wants an insurance data workspace with UI, needs to review insurance files, metadata completeness, QA pairs, featured information, insurer notices, or user feedback, wants to back up or restore a Vika Insure Data VikaBase workspace from local PDFs, or wants VikaBase Drive/Base data surfaced for data quality review and ongoing data governance."
+}

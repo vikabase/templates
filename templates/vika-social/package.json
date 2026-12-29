@@ -1,0 +1,17 @@
+{
+  "name": "vika-social",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Social VikaBase Cloud skill and trusted collector ingest script.",
+  "scripts": {
+    "ingest": "node scripts/ingest_snapshot.mjs",
+    "app:check": "pnpm --dir content/vika-social-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-digital-human",
+  "displayName": {
+    "en": "Vika Digital Human",
+    "zh-CN": "Vika 数字人"
+  },
+  "description": {
+    "en": "Digital-human solution desk: a fast 2D vendor-service route and a high-control 3D UE/Unity route, with personas, a vendor comparison and a launch QA checklist.",
+    "zh-CN": "数字人方案台：快速交付的 2D 供应商服务路线与高把控的 3D UE/Unity 路线，配套人物设定、制作路线、供应商对比和上线质检清单。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "production",
+    "risk:local-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "production",
+    "schemaVersion": 1,
+    "airapp": "vika-digital-human-app",
+    "tags": [
+      "production",
+      "risk:local-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/qa.webp",
+      "assets/screenshots/studio.webp",
+      "assets/screenshots/vendors.webp"
+    ],
+    "video": "assets/recordings/vika-digital-human-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/qa-zh-CN.webp",
+          "assets/screenshots/studio-zh-CN.webp",
+          "assets/screenshots/vendors-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest QA Decisions and flag what needs my attention.",
+      "Which route fits my scenario, 2D or 3D, and what still blocks launch?"
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-digital-human-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-digital-human-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-digital-human.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

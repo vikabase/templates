@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika Demo Video Factory"
+  short_description: "Plan and verify demo video storyboards in VikaBase"
+  default_prompt: "Use $vika-demo-video-factory to turn my idea into a verified storyboard in VikaBase."

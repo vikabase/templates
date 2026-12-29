@@ -1,0 +1,17 @@
+{
+  "name": "vika-ideas",
+  "private": true,
+  "type": "module",
+  "version": "0.2.4",
+  "description": "Vika Ideas VikaBase Cloud skill — the consultant that turns a vague idea into a buildable PRD.",
+  "scripts": {
+    "app:check": "pnpm --dir content/vika-ideas-app check",
+    "sync-content": "node scripts/sync-content.mjs --check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

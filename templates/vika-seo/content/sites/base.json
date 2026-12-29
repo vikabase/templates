@@ -1,0 +1,101 @@
+{
+  "name": "Sites",
+  "description": "Configured Search Console properties with 28d totals and a daily trend series",
+  "position": 0,
+  "fields": [
+    {
+      "slug": "site-id",
+      "name": "Site ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "ref",
+      "name": "Ref",
+      "type": "number",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "property-url",
+      "name": "Property URL",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "verification-type",
+      "name": "Verification type",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "permission-level",
+      "name": "Permission level",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "last-sync-at",
+      "name": "Last sync at",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "totals",
+      "name": "Totals (JSON)",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "previous",
+      "name": "Previous totals (JSON)",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "daily",
+      "name": "Daily series (JSON)",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "site-status",
+      "label": "Show site sync status",
+      "body": "{target}\n\nRead the `vika-seo` skill in this folder, then show me the configured Search Console properties with their 28-day totals and how fresh each site's last sync is.",
+      "intent": "read-only"
+    },
+    {
+      "key": "add-site",
+      "label": "Add a new site to track",
+      "body": "{target}\n\nRead the `vika-seo` skill in this folder and follow its workflow, then walk me through adding a new site property to track — I'll give you the property URL and verification type — and get it ready to sync."
+    }
+  ]
+}

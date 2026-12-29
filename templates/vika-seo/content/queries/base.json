@@ -1,0 +1,123 @@
+{
+  "name": "Queries",
+  "description": "Top Search Console queries with deltas, badges, top pages, and a trend series",
+  "position": 1,
+  "fields": [
+    {
+      "slug": "query-id",
+      "name": "Query ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "site-id",
+      "name": "Site ID",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "query",
+      "name": "Query",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "clicks",
+      "name": "Clicks",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "impressions",
+      "name": "Impressions",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "ctr",
+      "name": "CTR",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "position",
+      "name": "Position",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "previous",
+      "name": "Previous metrics (JSON)",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "badges",
+      "name": "Badges (JSON)",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "top-pages",
+      "name": "Top pages (JSON)",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "trend",
+      "name": "Trend (JSON)",
+      "type": "longtext",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "agent-notes",
+      "name": "Agent notes",
+      "type": "longtext",
+      "required": false,
+      "position": 11,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "striking-distance",
+      "label": "Which queries are close to breaking through?",
+      "body": "{target}\n\nRead the `vika-seo` skill in this folder, then show me the queries sitting at position 8-15 (striking distance) and the ones whose CTR is below what's expected for their position.",
+      "intent": "read-only"
+    },
+    {
+      "key": "declining-queries",
+      "label": "Which queries are losing clicks?",
+      "body": "{target}\n\nRead the `vika-seo` skill in this folder, then show me the queries with the biggest click or impression losses versus the previous period.",
+      "intent": "read-only"
+    },
+    {
+      "key": "note-query-change",
+      "label": "Note why a query moved",
+      "body": "{target}\n\nRead the `vika-seo` skill in this folder and follow its workflow, then add an agent note on the query I name explaining why its clicks or position changed."
+    }
+  ]
+}

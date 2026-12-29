@@ -1,0 +1,70 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-tickets",
+  "displayName": {
+    "en": "Vika Tickets",
+    "zh-CN": "Vika 工单派单"
+  },
+  "description": {
+    "en": "Complaint and ticket desk: an intake stream, a ticket board, and dispatch suggestions that match each ticket to the right crew",
+    "zh-CN": "投诉/工单分诊派单台：接入流、工单看板，以及把每张工单派给合适班组的建议。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "sales-crm",
+    "risk:gated-write",
+    "industry:property-management",
+    "surface:busabase",
+    "surface:wechat"
+  ],
+  "template": {
+    "category": "sales-crm",
+    "schemaVersion": 1,
+    "airapp": "vika-tickets-app",
+    "tags": [
+      "sales-crm",
+      "risk:gated-write",
+      "industry:property-management",
+      "surface:busabase",
+      "surface:wechat"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/board.webp",
+      "assets/screenshots/dispatch.webp",
+      "assets/screenshots/intake.webp",
+      "assets/screenshots/overview.webp"
+    ],
+    "video": "assets/recordings/vika-tickets-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/board-zh-CN.webp",
+          "assets/screenshots/dispatch-zh-CN.webp",
+          "assets/screenshots/intake-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Crews and flag what needs my attention.",
+      "Triage the new complaints into tickets and suggest which crew should take each one."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-tickets-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-tickets-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-tickets.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

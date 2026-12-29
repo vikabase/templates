@@ -1,0 +1,73 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-agent-orders",
+  "displayName": {
+    "en": "Vika Agent Orders",
+    "zh-CN": "Vika 智能体订单"
+  },
+  "description": {
+    "en": "Orders that AI shopping agents (Meta Muse, ChatGPT, Gemini, Perplexity) bring in, the price paid versus the price listed, per-SKU price guardrails, price changes checked against them, and order exceptions.",
+    "zh-CN": "AI 购物智能体（Meta Muse、ChatGPT、Gemini、Perplexity）带来的订单、实付价与标价对比、每个 SKU 的价格护栏、按护栏核对的改价提议，以及订单异常。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "ecommerce",
+    "risk:gated-write",
+    "industry:ecommerce",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "ecommerce",
+    "schemaVersion": 1,
+    "airapp": "vika-agent-orders-app",
+    "tags": [
+      "ecommerce",
+      "risk:gated-write",
+      "industry:ecommerce",
+      "surface:busabase"
+    ],
+    "video": "assets/recordings/vika-agent-orders-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/proposals-zh-CN.webp",
+          "assets/screenshots/orders-zh-CN.webp",
+          "assets/screenshots/exceptions-zh-CN.webp",
+          "assets/screenshots/guardrails-zh-CN.webp",
+          "assets/screenshots/settings-zh-CN.webp"
+        ]
+      }
+    },
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/proposals.webp",
+      "assets/screenshots/orders.webp",
+      "assets/screenshots/exceptions.webp",
+      "assets/screenshots/guardrails.webp",
+      "assets/screenshots/settings.webp"
+    ],
+    "agentPrompts": [
+      "Which AI agents brought us orders this week, and were any paid below the listed price?",
+      "Show me the price proposals that breach a guardrail and what each would cost.",
+      "Summarise open order exceptions and suggest how to close each one."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-agent-orders-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-agent-orders-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-agent-orders.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

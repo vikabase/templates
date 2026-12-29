@@ -1,0 +1,77 @@
+{
+  "name": "Suppression",
+  "description": "Consent/suppression list: recipients or segments removed by unsubscribe/bounce/complaint",
+  "position": 2,
+  "fields": [
+    {
+      "slug": "entry-id",
+      "name": "Entry ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "address",
+      "name": "Address",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "segment-id",
+      "name": "Segment",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "reason",
+      "name": "Reason",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "Note",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "suppressed-at",
+      "name": "Suppressed at",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "source",
+      "name": "Source",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "add-suppression-entry",
+      "label": "Suppress an address or segment",
+      "body": "{target}\n\nRead the `vika-campaigns` skill in this folder and follow its workflow, then add the address (or whole segment) I name to the suppression list with the reason \u2014 unsubscribe, hard bounce, or complaint."
+    },
+    {
+      "key": "check-suppression",
+      "label": "Is this address suppressed?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-campaigns` skill in this folder, then check whether the address or segment I name is on the suppression list, and why, before it gets included in a send."
+    }
+  ]
+}

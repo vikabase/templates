@@ -1,0 +1,68 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-homework-coach",
+  "displayName": {
+    "en": "Vika Homework Coach",
+    "zh-CN": "Vika 作业辅导"
+  },
+  "description": {
+    "en": "A child-friendly homework desk: homework questions explained gently, step by step, plus a mistake notebook and practice papers",
+    "zh-CN": "面向孩子的作业工作台：耐心分步讲解作业题，配错题本和练习卷。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "education",
+    "risk:local-write",
+    "industry:education",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "education",
+    "schemaVersion": 1,
+    "airapp": "vika-homework-coach-app",
+    "tags": [
+      "education",
+      "risk:local-write",
+      "industry:education",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/mistakes.webp",
+      "assets/screenshots/papers.webp",
+      "assets/screenshots/review.webp",
+      "assets/screenshots/student.webp"
+    ],
+    "video": "assets/recordings/vika-homework-coach-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/mistakes-zh-CN.webp",
+          "assets/screenshots/papers-zh-CN.webp",
+          "assets/screenshots/review-zh-CN.webp",
+          "assets/screenshots/student-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Questions and flag what needs my attention.",
+      "Explain this homework question step by step, the way a patient tutor would."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-homework-coach-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-homework-coach-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-homework-coach.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

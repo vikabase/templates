@@ -1,0 +1,66 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-campaigns",
+  "displayName": {
+    "en": "Vika Campaigns",
+    "zh-CN": "Vika 邮件营销"
+  },
+  "description": {
+    "en": "Outbound email-marketing desk built on the SEND discipline",
+    "zh-CN": "基于 SEND 方法构建的外发邮件营销工作台。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "marketing",
+    "risk:gated-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "marketing",
+    "schemaVersion": 1,
+    "airapp": "vika-campaigns-app",
+    "tags": [
+      "marketing",
+      "risk:gated-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/campaigns.webp",
+      "assets/screenshots/deliverability.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/performance.webp"
+    ],
+    "video": "assets/recordings/vika-campaigns-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/campaigns-zh-CN.webp",
+          "assets/screenshots/deliverability-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/performance-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Segments and flag what needs my attention.",
+      "Draft this month's newsletter for our most engaged segment and run the deliverability checks."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-campaigns-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-campaigns-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-campaigns.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

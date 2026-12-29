@@ -1,0 +1,70 @@
+{
+  "name": "Checks",
+  "description": "Deterministic QA checks for PII leakage, missing metadata, source coverage, and tag confidence",
+  "position": 2,
+  "fields": [
+    {
+      "slug": "check-id",
+      "name": "Check ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "label",
+      "name": "Label",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "detail",
+      "name": "Detail",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "item-id",
+      "name": "Item ID",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "severity",
+      "name": "Severity",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "failing-checks",
+      "label": "What QA checks are failing right now?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-legal-casebase-ingest` skill in this folder, then show me the QA checks that are currently failing — PII leakage, missing metadata, thin source coverage, or low tag confidence — grouped by severity, with the case record each one blocks."
+    },
+    {
+      "key": "explain-check-failure",
+      "label": "Why did this check fail?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-legal-casebase-ingest` skill in this folder, then explain why the check I name failed for its case record and what needs to change before the record can be approved."
+    }
+  ]
+}

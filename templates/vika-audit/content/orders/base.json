@@ -1,0 +1,78 @@
+{
+  "name": "Orders",
+  "description": "Normalized sales orders imported from CSV/JSON exports",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "order-status",
+      "label": "Show me this order's invoice and payment status",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-audit` skill in this folder, then show me the order I name with its invoice status, payment status, and any linked anomaly."
+    },
+    {
+      "key": "orders-missing-invoice",
+      "label": "Which orders are missing an invoice?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-audit` skill in this folder, then show me the orders that still have no matching invoice past the configured days-to-invoice tolerance."
+    }
+  ],
+  "fields": [
+    {
+      "slug": "order-id",
+      "name": "Order ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "order-no",
+      "name": "Order no",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "customer",
+      "name": "Customer",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "order-date",
+      "name": "Order date",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "amount",
+      "name": "Amount",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "currency",
+      "name": "Currency",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "source-file",
+      "name": "Source file",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    }
+  ],
+  "views": []
+}

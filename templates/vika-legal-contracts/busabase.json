@@ -1,0 +1,72 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-legal-contracts",
+  "displayName": {
+    "en": "Vika Legal Contracts",
+    "zh-CN": "Vika 合同审查"
+  },
+  "description": {
+    "en": "Legal-contract review desk: contract library, clause issues, risk checks, clause playbook, and a review queue",
+    "zh-CN": "法务合同审查台：合同库、条款问题、风险检查、条款处置手册，配合审核队列。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "legal",
+    "risk:gated-write",
+    "industry:legal",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "legal",
+    "schemaVersion": 1,
+    "airapp": "vika-legal-contracts-app",
+    "tags": [
+      "legal",
+      "risk:gated-write",
+      "industry:legal",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/checks.webp",
+      "assets/screenshots/contracts.webp",
+      "assets/screenshots/issues.webp",
+      "assets/screenshots/needs-review.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/playbook.webp"
+    ],
+    "video": "assets/recordings/vika-legal-contracts-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/checks-zh-CN.webp",
+          "assets/screenshots/contracts-zh-CN.webp",
+          "assets/screenshots/issues-zh-CN.webp",
+          "assets/screenshots/needs-review-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/playbook-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Contracts and flag what needs my attention.",
+      "Open Vika Legal Contracts and show me the items that need review."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-legal-contracts-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-legal-contracts-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-legal-contracts.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-seo",
+  "displayName": {
+    "en": "Vika SEO",
+    "zh-CN": "Vika SEO优化"
+  },
+  "description": {
+    "en": "SEO + GEO (AI-search) + brand-entity desk: Search Console analytics, SEO opportunities, an AI-visibility tracker, a GEO content queue with quality checks, and an entity/knowledge-panel readiness checklist",
+    "zh-CN": "SEO + GEO（AI 搜索优化）+ 品牌实体工作台：Search Console 数据分析、SEO 机会、AI 可见度追踪、带质量检查的 GEO 内容队列，以及实体/知识面板就绪度清单。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "growth",
+    "risk:local-write",
+    "surface:busabase",
+    "surface:gsc"
+  ],
+  "template": {
+    "category": "growth",
+    "schemaVersion": 1,
+    "airapp": "vika-seo-app",
+    "tags": [
+      "growth",
+      "risk:local-write",
+      "surface:busabase",
+      "surface:gsc"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/entity.webp",
+      "assets/screenshots/geo.webp",
+      "assets/screenshots/opportunities.webp",
+      "assets/screenshots/optimize.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/pages.webp",
+      "assets/screenshots/queries.webp",
+      "assets/screenshots/sites.webp"
+    ],
+    "video": "assets/recordings/vika-seo-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/entity-zh-CN.webp",
+          "assets/screenshots/geo-zh-CN.webp",
+          "assets/screenshots/opportunities-zh-CN.webp",
+          "assets/screenshots/optimize-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/pages-zh-CN.webp",
+          "assets/screenshots/queries-zh-CN.webp",
+          "assets/screenshots/sites-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Sites and flag what needs my attention.",
+      "Find the queries closest to breaking through and draft SEO opportunities for them."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-seo-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-seo-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-seo.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-portfolio-health",
+  "displayName": {
+    "en": "Vika Portfolio Health",
+    "zh-CN": "Vika 组合健康"
+  },
+  "description": {
+    "en": "Dashboard for a revenue-based-financing fund or private-credit book of many small SME contracts: portfolio health, AUM, repayment progress, industry and city concentration risk, and a watchlist of contracts with declining revenue.",
+    "zh-CN": "面向收入分成融资（RBF）基金或由大量小微企业合同组成的私募信贷组合的看板：组合健康度、管理规模、还款进度、行业与城市集中度风险，以及收入下滑合同的观察名单。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "rbf",
+    "risk:local-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "rbf",
+    "schemaVersion": 1,
+    "airapp": "vika-portfolio-health-app",
+    "tags": [
+      "rbf",
+      "risk:local-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/concentration.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/watchlist.webp"
+    ],
+    "video": "assets/recordings/vika-portfolio-health-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/concentration-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/watchlist-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Contracts and flag what needs my attention.",
+      "Which contracts need attention this week, and why are they on the watchlist?"
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-portfolio-health-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-portfolio-health-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-portfolio-health.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+/* Record views build on the shared `.ws-*` primitives in base-ui.css (toolbar,
+ * full-bleed table, page / drawer / split detail). Only this app's cell
+ * content and detail framing live here. */
+@layer list-detail {
+  .toolbar-search {
+    width: 220px;
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+
+  .cell-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .cell-name strong {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+  }
+
+  .row-thumb {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-soft);
+    object-fit: cover;
+  }
+
+  .ws-table .badge {
+    font-size: var(--text-xs);
+  }
+
+  .empty-inline {
+    display: grid;
+    gap: 4px;
+    justify-items: center;
+    padding: 56px 20px;
+    color: var(--muted);
+    font-size: var(--text-md);
+    text-align: center;
+  }
+
+  .empty-inline strong {
+    color: var(--ink);
+  }
+
+  /* The detail pane already sits on the full-bleed surface: no inset card. */
+  .ws-detail .detail-card {
+    max-width: 1040px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  /* The reference card image keeps a working size on a full page instead of
+   * stretching to the pane's width. */
+  .ws-detail .character-reference img {
+    max-width: 420px;
+  }
+
+  .ws-detail .character-reference .mini-button {
+    justify-self: start;
+  }
+
+  .ws-detail-empty strong {
+    color: var(--ink);
+  }
+
+  @media (max-width: 720px) {
+    .ws-actions {
+      flex: 1 1 auto;
+      flex-wrap: nowrap;
+    }
+
+    .toolbar-search {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "设置",
+  "description": "Operator profile, language, accent, and the agent lock",
+  "position": 3,
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "记录 ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "类型",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "name",
+      "name": "名称",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "payload",
+      "name": "内容",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "更新时间",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "update-profile",
+      "label": "更新操作者画像和偏好",
+      "body": "{target}\n\n阅读这个文件夹里的 `vika-ideas` 技能并按照其流程执行，然后更新我指定的设置——操作者画像、语言、口吻，或 agent lock；不要在这里存放任何密钥或凭证。"
+    },
+    {
+      "key": "view-profile",
+      "label": "查看当前的画像和偏好设置",
+      "intent": "read-only",
+      "body": "{target}\n\n阅读这个文件夹里的 `vika-ideas` 技能，然后展示当前的操作者画像、语言、口吻和 agent lock 设置。"
+    }
+  ]
+}

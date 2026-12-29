@@ -1,0 +1,70 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-family-office",
+  "displayName": {
+    "en": "Vika Family Office",
+    "zh-CN": "Vika 家族办公室"
+  },
+  "description": {
+    "en": "Multi-entity family-office consolidation dashboard",
+    "zh-CN": "多主体家族办公室合并报表看板。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "invest",
+    "risk:read-only",
+    "industry:family",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "invest",
+    "schemaVersion": 1,
+    "airapp": "vika-family-office-app",
+    "tags": [
+      "invest",
+      "risk:read-only",
+      "industry:family",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/assets.webp",
+      "assets/screenshots/entities.webp",
+      "assets/screenshots/institutions.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/performance.webp"
+    ],
+    "video": "assets/recordings/vika-family-office-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/assets-zh-CN.webp",
+          "assets/screenshots/entities-zh-CN.webp",
+          "assets/screenshots/institutions-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/performance-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Entities and flag what needs my attention.",
+      "Show me total AUM by entity and where we are most concentrated."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-family-office-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-family-office-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-family-office.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

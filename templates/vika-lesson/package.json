@@ -1,0 +1,20 @@
+{
+  "name": "vika-lesson",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Lesson VikaBase App-in-Skill and trusted ingest/checks/execute/export scripts.",
+  "scripts": {
+    "ingest": "node scripts/ingest_plan.mjs",
+    "checks": "node scripts/run_checks.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "export": "node scripts/export_plans.mjs",
+    "app:check": "pnpm --dir content/vika-lesson-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

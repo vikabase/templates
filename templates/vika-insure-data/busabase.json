@@ -1,0 +1,57 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-insure-data",
+  "displayName": {
+    "en": "Vika Insure Data",
+    "zh-CN": "Vika 保险数据"
+  },
+  "description": {
+    "en": "Read-only insurance data governance desk: the policy file drive plus QA pairs, featured information, insurer notices and user feedback, with metadata completeness checks and backup and restore from local PDFs.",
+    "zh-CN": "只读的保险数据治理工作台：保险文件网盘，加上问答对、精选资讯、保司通知与用户反馈，配合元数据完整度检查，以及从本地 PDF 备份与还原。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "industry-intel",
+    "risk:read-only",
+    "industry:insurance",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "industry-intel",
+    "schemaVersion": 1,
+    "airapp": "vika-insure-data-app",
+    "tags": [
+      "industry-intel",
+      "risk:read-only",
+      "industry:insurance",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/files.webp",
+      "assets/screenshots/news.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/qa.webp"
+    ],
+    "video": "assets/recordings/vika-insure-data-intro.mp4",
+    "agentPrompts": [
+      "Summarize the latest featured information and flag what needs my attention.",
+      "Which insurance files are missing metadata or PDF text, and which QA pairs lack a source?"
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-insure-data-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-insure-data-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-insure-data.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

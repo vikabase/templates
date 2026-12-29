@@ -1,0 +1,78 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-office-recruiting",
+  "displayName": {
+    "en": "Recruiting Desk",
+    "zh-CN": "招聘管理"
+  },
+  "description": {
+    "en": "Hiring positions, candidate pipelines, interviews, and reviewed offers.",
+    "zh-CN": "职位需求、候选人进度、面试反馈与录用复核。"
+  },
+  "version": "0.2.2",
+  "license": "MIT",
+  "tags": [
+    "office",
+    "hr",
+    "management"
+  ],
+  "template": {
+    "tags": [
+      "hiring",
+      "applicants",
+      "interviews",
+      "offers"
+    ],
+    "category": "hr",
+    "schemaVersion": 1,
+    "airapp": "vika-office-recruiting-app",
+    "video": "assets/recordings/vika-office-recruiting-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/core-zh-CN.webp",
+          "assets/screenshots/attention-zh-CN.webp"
+        ],
+        "video": "assets/recordings/vika-office-recruiting-intro.mp4",
+        "videos": [
+          {
+            "src": "assets/recordings/vika-office-recruiting-intro.mp4",
+            "title": "Scenario introduction (English)",
+            "poster": "assets/screenshots/vika-office-recruiting-intro-poster.jpg"
+          },
+          {
+            "src": "assets/recordings/vika-office-recruiting-zh-CN.mp4",
+            "title": "Existing zh-CN demo"
+          }
+        ]
+      }
+    },
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/core.webp",
+      "assets/screenshots/attention.webp"
+    ],
+    "agentPrompts": [
+      "Find applicants whose next step is overdue and prepare a hiring follow-up plan.",
+      "Check interview feedback and draft offer proposals for human review."
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-office-recruiting-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-office-recruiting-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-office-recruiting.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

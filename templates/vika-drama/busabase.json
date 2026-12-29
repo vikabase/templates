@@ -1,0 +1,70 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-drama",
+  "displayName": {
+    "en": "Vika Drama",
+    "zh-CN": "Vika 短剧制作"
+  },
+  "description": {
+    "en": "Short-drama workspace: series bible, characters, relationships, episodes, and storyboard shots",
+    "zh-CN": "短剧制作工作台：剧集设定集、人物、人物关系、分集与分镜镜头。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "production",
+    "risk:local-write",
+    "surface:busabase",
+    "surface:moonrouter",
+    "surface:byteplus-ark"
+  ],
+  "template": {
+    "category": "production",
+    "schemaVersion": 1,
+    "airapp": "vika-drama-app",
+    "tags": [
+      "production",
+      "risk:local-write",
+      "surface:busabase",
+      "surface:moonrouter",
+      "surface:byteplus-ark"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/characters.webp",
+      "assets/screenshots/episodes.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/relationships.webp"
+    ],
+    "video": "assets/recordings/vika-drama-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/characters-zh-CN.webp",
+          "assets/screenshots/episodes-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/relationships-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Project and flag what needs my attention.",
+      "Show me which characters still need reference cards and which shots are ready to generate."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-drama-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-drama-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-drama.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

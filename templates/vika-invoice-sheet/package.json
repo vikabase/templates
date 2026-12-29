@@ -1,0 +1,18 @@
+{
+  "name": "vika-invoice-sheet",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Invoice Sheet VikaBase Cloud skill and trusted batch-import/export scripts.",
+  "scripts": {
+    "import": "node scripts/import_batch.mjs",
+    "export": "node scripts/export_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-invoice-sheet-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

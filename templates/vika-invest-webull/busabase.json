@@ -1,0 +1,68 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-invest-webull",
+  "displayName": {
+    "en": "Vika Invest (Webull)",
+    "zh-CN": "Vika 投资看板"
+  },
+  "description": {
+    "en": "Read-only Webull brokerage portfolio dashboard (accounts, positions, insights)",
+    "zh-CN": "只读的 Webull 证券持仓看板（账户、持仓、洞察）。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "invest",
+    "risk:read-only",
+    "surface:busabase",
+    "surface:webull"
+  ],
+  "template": {
+    "category": "invest",
+    "schemaVersion": 1,
+    "airapp": "vika-invest-webull-app",
+    "tags": [
+      "invest",
+      "risk:read-only",
+      "surface:busabase",
+      "surface:webull"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/accounts.webp",
+      "assets/screenshots/detail.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/positions.webp"
+    ],
+    "video": "assets/recordings/vika-invest-webull-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/accounts-zh-CN.webp",
+          "assets/screenshots/detail-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/positions-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Accounts and flag what needs my attention.",
+      "What changed in my portfolio today, and where am I most concentrated?"
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-invest-webull-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-invest-webull-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-invest-webull.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

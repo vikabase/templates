@@ -1,0 +1,422 @@
+import {
+  inspectProvisionedResources,
+  provisionDeclaredResources,
+  createAirAppRecords,
+  isAirAppWriteQueued,
+} from "../../vendor/vikabase-airapp.js";
+import { createRuntimeClient } from "../busabase-client.js";
+import { appConfig } from "../config.js?v=0.1.0";
+import {
+  BRIEF_ACTIONS,
+  DECISION_KINDS,
+  OPPORTUNITY_ACTIONS,
+  REPORT_ACTIONS,
+  SIGNAL_ACTIONS,
+  buildConfigSummary,
+  buildSnapshot,
+  normalizeOpportunity,
+  normalizeQuestion,
+  normalizeSignal,
+  normalizeWatchTarget,
+  statusForAction,
+} from "../radar-model.js?v=0.1.0";
+
+const allowedReads = new Set(appConfig.permissions.readProcedures);
+const allowedSetup = new Set(appConfig.permissions.setupProcedures);
+const allowedWrites = new Set(appConfig.permissions.writeProcedures);
+const BROWSED_KEYS = ["watchlist", "signals", "questions", "opportunities"];
+
+const normalizeFields = (fields) =>
+  Object.fromEntries(Object.entries(fields || {}).map(([slug, value]) => [slug.replaceAll("-", "_"), value]));
+const toBusabaseFields = (fields) =>
+  Object.fromEntries(Object.entries(fields).map(([key, value]) => [key.replaceAll("_", "-"), value]));
+
+let runtimeClient;
+let runtimeBases = new Map();
+let pendingSetupError = "";
+
+async function ensureResources() {
+  runtimeClient = runtimeClient || createRuntimeClient();
+  if (!allowedReads.has("nodes.list") || !allowedReads.has("nodes.get")) {
+    throw new Error("PROCEDURE_DENIED: nodes.list/nodes.get");
+  }
+  let resources = await inspectProvisionedResources(runtimeClient, appConfig);
+  if (resources.folder && resources.missing.length === 0 && resources.repairs.length) {
+    if (!allowedReads.has("bases.get") || !allowedSetup.has("nodes.updateMetadata")) {
+      throw new Error("PROCEDURE_DENIED: bases.get/nodes.updateMetadata");
+    }
+    resources = await provisionDeclaredResources(runtimeClient, appConfig);
+  }
+  if (!resources.folder || resources.missing.length) {
+    if (pendingSetupError) throw new Error(pendingSetupError);
+    const names = resources.missing.map((base) => base.name).join(", ");
+    throw new Error(`SETUP_REQUIRED: ${names || appConfig.folder.name}`);
+  }
+  pendingSetupError = "";
+  runtimeBases = new Map(resources.bases.map((base) => [base.key, base]));
+  return resources;
+}
+
+function base(key) {
+  const declared = runtimeBases.get(key);
+  if (!declared) throw new Error(`SETUP_REQUIRED: ${key}`);
+  return declared;
+}
+
+const initialCursors = new Map();
+
+const recordToRow = (record) => ({
+  ...normalizeFields(record.headCommit?.payload || record.headCommit?.fields || record.fields),
+  __recordId: record.id,
+  __headCommitId: record.headCommitId || record.headCommit?.id,
+});
+
+// Record reads and writes go through the SDK's helpers, bound to this app's client.
+// A person's write leaves `autoMerge` unset, so VikaBase decides from their own
+// permission: it lands now with write access and becomes a ChangeRequest without
+// it. The response says which happened; `isAirAppWriteQueued` reads it.
+const sdkRecords = () => createAirAppRecords(runtimeClient, { appId: appConfig.appId });
+
+async function readPage(key, cursor) {
+  if (!allowedReads.has("records.list")) throw new Error("PROCEDURE_DENIED: records.list");
+  const declared = base(key);
+  const page = await sdkRecords().readPage({
+    baseId: declared.baseId,
+    limit: declared.readLimit,
+    cursor,
+  });
+  return { rows: page.records.map(recordToRow), nextCursor: page.nextCursor };
+}
+
+async function readPageRows(key) {
+  const page = await readPage(key);
+  initialCursors.set(key, page.nextCursor);
+  return page.rows;
+}
+
+// A side Base the screen can live without (briefs, reports, movers, the sync
+// log) must not take the whole page down when its read is denied or fails:
+// the views that use it show "not loaded" instead.
+async function readOptionalRows(key) {
+  try {
+    return await readPageRows(key);
+  } catch (error) {
+    if (String(error?.message || error).startsWith("SETUP_")) throw error;
+    console.warn(`vika-radar: could not read ${key}`, error instanceof Error ? error.message : error);
+    return [];
+  }
+}
+
+async function countRecords(key, filters) {
+  if (!allowedReads.has("records.count")) return null;
+  try {
+    const { total } = await runtimeClient.records.count({
+      baseId: base(key).baseId,
+      ...(filters ? { filters } : {}),
+    });
+    return total;
+  } catch {
+    return null;
+  }
+}
+
+// Exact attention counts: each is one server-side COUNT with exact `equals`
+// filters, so the sidebar and overview never show a number that only covers
+// the loaded page. null (procedure denied / failed) falls back to loaded rows.
+const ATTENTION_COUNTS = {
+  triage: ["signals", [["status", "needs_review"]]],
+  briefs: ["briefs", [["status", "needs_review"]]],
+  reports: ["questions", [["status", "report_ready"]]],
+  opportunities: ["opportunities", [["status", "needs_review"]]],
+  highTriage: [
+    "signals",
+    [
+      ["severity", "high"],
+      ["status", "needs_review"],
+    ],
+  ],
+};
+
+async function attentionCounts() {
+  const entries = await Promise.all(
+    Object.entries(ATTENTION_COUNTS).map(async ([name, [key, conditions]]) => [
+      name,
+      await countRecords(
+        key,
+        conditions.map(([fieldSlug, value]) => ({ fieldSlug, operator: "equals", value })),
+      ),
+    ]),
+  );
+  return Object.fromEntries(entries);
+}
+
+const ID_FIELD_SLUG = {
+  watchlist: "target-id",
+  signals: "signal-id",
+  questions: "question-id",
+  opportunities: "opportunity-id",
+};
+const NORMALIZE_BY_KEY = {
+  watchlist: normalizeWatchTarget,
+  signals: normalizeSignal,
+  questions: normalizeQuestion,
+  opportunities: normalizeOpportunity,
+};
+
+async function findRecord(key, idFieldSlug, idValue) {
+  if (!allowedReads.has("records.get")) throw new Error("PROCEDURE_DENIED: records.get");
+  const declared = base(key);
+  return sdkRecords().findRecord({ baseId: declared.baseId, fieldSlug: idFieldSlug, valueText: idValue });
+}
+
+async function upsert(key, idFieldSlug, idValue, fields, message) {
+  if (!allowedWrites.has("bases.createChangeRequest") || !allowedWrites.has("records.changeRequest")) {
+    throw new Error("PROCEDURE_DENIED: records.changeRequest");
+  }
+  const declared = base(key);
+  if (!allowedReads.has("records.get")) throw new Error("PROCEDURE_DENIED: records.get");
+  const { response } = await sdkRecords().upsert({
+    baseId: declared.baseId,
+    fieldSlug: idFieldSlug,
+    valueText: idValue,
+    fields: toBusabaseFields(fields),
+    message,
+  });
+  return response;
+}
+
+async function readSettingsRow() {
+  const rows = await readPageRows("settings");
+  return rows.find((row) => row.record_id === "config") || {};
+}
+
+async function requireRecord(key, idFieldSlug, id, label) {
+  const existing = await findRecord(key, idFieldSlug, id);
+  if (!existing) throw new Error(`Unknown ${label}: ${id}`);
+  return {
+    existing,
+    current: normalizeFields(existing.headCommit?.payload || existing.headCommit?.fields || existing.fields),
+  };
+}
+
+export const busabaseProvider = {
+  kind: "busabase",
+
+  async getState() {
+    await ensureResources();
+    initialCursors.clear();
+    const recordCountsPromise = Promise.all(BROWSED_KEYS.map((key) => countRecords(key)));
+    const attentionPromise = attentionCounts();
+    const [watchlist, signals, questions, briefs, reports, movers, opportunities, sync_log, settings] =
+      await Promise.all([
+        readPageRows("watchlist"),
+        readPageRows("signals"),
+        readPageRows("questions"),
+        readOptionalRows("briefs"),
+        readOptionalRows("reports"),
+        readOptionalRows("movers"),
+        readOptionalRows("opportunities"),
+        readOptionalRows("sync-log"),
+        readSettingsRow().catch(() => ({})),
+      ]);
+    const snapshot = buildSnapshot({
+      watchlist,
+      signals,
+      questions,
+      briefs,
+      reports,
+      movers,
+      opportunities,
+      sync_log,
+    });
+    const config_summary = buildConfigSummary({ watchlist: snapshot.watchlist, settings });
+    const recordCounts = await recordCountsPromise;
+    const counts = await attentionPromise;
+    return {
+      app: "vika-radar",
+      demo: false,
+      data_provider: "busabase",
+      pagination: Object.fromEntries(BROWSED_KEYS.map((key) => [key, initialCursors.get(key) || null])),
+      totals: Object.fromEntries(BROWSED_KEYS.map((key, index) => [key, recordCounts[index]])),
+      counts,
+      onboarding: { completed: watchlist.length > 0 || signals.length > 0, config_version: "1" },
+      lock: null,
+      config_summary,
+      snapshot,
+    };
+  },
+
+  // Human verdict on a signal (act/watch/ignore/needs-info), a research brief
+  // review (approve/request_changes/block), an opportunity card
+  // (approve/ignore), or a report confidence rating (approve, with a 0-5
+  // confidence) — written directly onto the item record. Ported from the
+  // retired local-file DataProvider's saveDecision(): statusForAction() maps
+  // the action to the item's `status` (reports have no status field, only a
+  // confidence rating).
+  async saveDecision({ kind = "", id = "", action = "", comment = "", confidence } = {}) {
+    if (!DECISION_KINDS.includes(kind)) return { ok: false, status: 400, error: `Unknown decision kind: ${kind}` };
+    if (!id) return { ok: false, status: 400, error: "Missing item id" };
+    const allowed =
+      kind === "signal"
+        ? SIGNAL_ACTIONS
+        : kind === "brief"
+          ? BRIEF_ACTIONS
+          : kind === "opportunity"
+            ? OPPORTUNITY_ACTIONS
+            : REPORT_ACTIONS;
+    if (!allowed.includes(action)) return { ok: false, status: 400, error: `Unknown action for ${kind}: ${action}` };
+    await ensureResources();
+    const now = new Date().toISOString();
+
+    let result;
+    try {
+      if (kind === "signal") {
+        const { current } = await requireRecord("signals", "signal-id", id, "signal");
+        result = await upsert(
+          "signals",
+          "signal-id",
+          id,
+          {
+            ...current,
+            signal_id: id,
+            status: statusForAction(action),
+            decision_verdict: action,
+            decision_comment: comment,
+            decided_at: now,
+          },
+          `Triage on signal ${id}: ${action}`,
+        );
+      } else if (kind === "brief") {
+        const { current } = await requireRecord("briefs", "brief-id", id, "brief");
+        result = await upsert(
+          "briefs",
+          "brief-id",
+          id,
+          {
+            ...current,
+            brief_id: id,
+            status: statusForAction(action),
+            decision_verdict: action,
+            decision_comment: comment,
+            decided_at: now,
+          },
+          `Decision on brief ${id}: ${action}`,
+        );
+      } else if (kind === "opportunity") {
+        const { current } = await requireRecord("opportunities", "opportunity-id", id, "opportunity");
+        result = await upsert(
+          "opportunities",
+          "opportunity-id",
+          id,
+          {
+            ...current,
+            opportunity_id: id,
+            status: statusForAction(action),
+            decision_verdict: action,
+            decision_comment: comment,
+            decided_at: now,
+          },
+          `Decision on opportunity ${id}: ${action}`,
+        );
+      } else if (kind === "report") {
+        const { current } = await requireRecord("reports", "report-id", id, "report");
+        const rating = Number(confidence);
+        if (!Number.isFinite(rating)) throw new Error("confidence must be a number between 0 and 5");
+        result = await upsert(
+          "reports",
+          "report-id",
+          id,
+          { ...current, report_id: id, confidence: Math.min(5, Math.max(0, rating)), decided_at: now },
+          `Confidence rating on report ${id}: ${rating}`,
+        );
+      }
+    } catch (error) {
+      return { ok: false, status: 400, error: error instanceof Error ? error.message : String(error) };
+    }
+    return {
+      ok: true,
+      decision: { id, kind, action, comment, decided_at: now },
+      pending: isAirAppWriteQueued(result),
+      change_request_id: isAirAppWriteQueued(result) ? result?.id || "" : "",
+    };
+  },
+
+  // Files a follow-up research question, appended onto the parent question's
+  // embedded `followups[]` — ported from the retired local-file
+  // DataProvider's saveFollowup(), just without the separate
+  // app/.data/agent_tasks.json bucket the local-file version used.
+  async saveFollowup({ question_id = "", question = "" } = {}) {
+    const questionId = String(question_id || "");
+    const text = String(question || "").trim();
+    if (!questionId || !text) return { ok: false, status: 400, error: "Missing question_id or question" };
+    await ensureResources();
+    try {
+      const { current } = await requireRecord("questions", "question-id", questionId, "question");
+      const followups = (() => {
+        try {
+          const parsed = JSON.parse(current.followups || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      })();
+      const now = new Date().toISOString();
+      const followup = {
+        followup_id: `fu-${Date.now().toString(36)}`,
+        question: text,
+        status: "queued",
+        asked_at: now,
+      };
+      followups.push(followup);
+      const result = await upsert(
+        "questions",
+        "question-id",
+        questionId,
+        { ...current, question_id: questionId, followups: JSON.stringify(followups) },
+        `Follow-up on question ${questionId}`,
+      );
+      return {
+        ok: true,
+        task: { kind: "research_followup", ref_id: questionId, note: text, status: "queued" },
+        pending: isAirAppWriteQueued(result),
+        change_request_id: isAirAppWriteQueued(result) ? result?.id || "" : "",
+      };
+    } catch (error) {
+      return { ok: false, status: 400, error: error instanceof Error ? error.message : String(error) };
+    }
+  },
+
+  async fetchPage(key, cursor) {
+    await ensureResources();
+    const page = await readPage(key, cursor);
+    const normalize = NORMALIZE_BY_KEY[key];
+    return { ...page, rows: normalize ? page.rows.map(normalize) : page.rows };
+  },
+
+  // One record named by the URL that is not on the loaded page — read on its
+  // own by business id instead of paging forward until it shows up.
+  async getRecord(key, businessId) {
+    if (!allowedReads.has("records.get") || !ID_FIELD_SLUG[key]) return null;
+    await ensureResources();
+    const record = await findRecord(key, ID_FIELD_SLUG[key], businessId);
+    if (!record) return null;
+    const normalize = NORMALIZE_BY_KEY[key];
+    const row = recordToRow(record);
+    return normalize ? normalize(row) : row;
+  },
+
+  async provisionResources() {
+    if (!allowedSetup.has("nodes.createChangeRequest") || !allowedSetup.has("nodes.updateMetadata")) {
+      throw new Error("PROCEDURE_DENIED: nodes.createChangeRequest/nodes.updateMetadata");
+    }
+    const client = runtimeClient || createRuntimeClient();
+    try {
+      return await provisionDeclaredResources(client, appConfig);
+    } catch (error) {
+      if (String(error?.message || error).startsWith("SETUP_PENDING:")) {
+        pendingSetupError = String(error.message);
+      }
+      throw error;
+    }
+  },
+};

@@ -1,0 +1,154 @@
+{
+  "name": "灵感库",
+  "description": "每一条灵感，以及它被打磨到什么程度",
+  "position": 0,
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "记录 ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "title",
+      "name": "灵感名",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "one-liner",
+      "name": "一句话说清楚",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "problem",
+      "name": "谁的什么问题",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "who",
+      "name": "目标用户",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "why-now",
+      "name": "为什么是现在",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "stage",
+      "name": "推进到哪一层",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "状态",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "clarity",
+      "name": "清晰度",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "open-questions",
+      "name": "待回答问题数",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "source",
+      "name": "灵感来源",
+      "type": "text",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "tags",
+      "name": "标签",
+      "type": "text",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "agent-next-action",
+      "name": "Agent 建议动作",
+      "type": "longtext",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "notes",
+      "name": "备注",
+      "type": "longtext",
+      "required": false,
+      "position": 13,
+      "options": {}
+    },
+    {
+      "slug": "created-at",
+      "name": "创建时间",
+      "type": "text",
+      "required": false,
+      "position": 14,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "更新时间",
+      "type": "text",
+      "required": false,
+      "position": 15,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "capture-idea",
+      "label": "记一条新想法",
+      "body": "{target}\n\n阅读这个文件夹里的 `vika-ideas` 技能并按照其流程执行，然后帮我记下这条新想法——一句陌生人也能懂的话，加上一个确实有这个问题的具体的人；不知道的字段标 unknown，不要替我编。"
+    },
+    {
+      "key": "idea-status",
+      "label": "这个想法现在到哪一档了",
+      "intent": "read-only",
+      "body": "{target}\n\n阅读这个文件夹里的 `vika-ideas` 技能，然后告诉我这条想法现在在梯子的哪一档（idea/brd/mrd/prd）、清晰度如何，还剩几个问题没回答。"
+    },
+    {
+      "key": "park-idea",
+      "label": "把一个站不住脚的想法搁置",
+      "body": "{target}\n\n阅读这个文件夹里的 `vika-ideas` 技能并按照其流程执行，然后如果这条想法的 BRD 回答显示没有真实问题、或没有理由必须是我来做，直接说明原因并把它标记为已搁置，这是一个正当的结果，不是失败。"
+    }
+  ]
+}

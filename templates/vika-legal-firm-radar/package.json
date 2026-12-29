@@ -1,0 +1,19 @@
+{
+  "name": "vika-legal-firm-radar",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Legal Firm Radar VikaBase App-in-Skill and trusted import/execute/export scripts.",
+  "scripts": {
+    "import": "node scripts/import_metrics.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "export": "node scripts/export_management_report.mjs",
+    "app:check": "pnpm --dir content/vika-legal-firm-radar-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

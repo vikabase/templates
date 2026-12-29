@@ -1,0 +1,79 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-office-legal",
+  "displayName": {
+    "en": "Legal Case Desk",
+    "zh-CN": "法务管理"
+  },
+  "description": {
+    "en": "Case progress, preservation deadlines, settlement evidence, and legal follow-up.",
+    "zh-CN": "案件进度、保全期限、回款成本与法务待办。"
+  },
+  "version": "0.2.2",
+  "license": "MIT",
+  "tags": [
+    "office",
+    "legal",
+    "management"
+  ],
+  "template": {
+    "tags": [
+      "legal",
+      "cases",
+      "preservation",
+      "deadlines",
+      "settlements"
+    ],
+    "category": "legal",
+    "schemaVersion": 1,
+    "airapp": "vika-office-legal-app",
+    "video": "assets/recordings/vika-office-legal-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/core-zh-CN.webp",
+          "assets/screenshots/attention-zh-CN.webp"
+        ],
+        "video": "assets/recordings/vika-office-legal-intro.mp4",
+        "videos": [
+          {
+            "src": "assets/recordings/vika-office-legal-intro.mp4",
+            "title": "Scenario introduction (English)",
+            "poster": "assets/screenshots/vika-office-legal-intro-poster.jpg"
+          },
+          {
+            "src": "assets/recordings/vika-office-legal-zh-CN.mp4",
+            "title": "Existing zh-CN demo"
+          }
+        ]
+      }
+    },
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/core.webp",
+      "assets/screenshots/attention.webp"
+    ],
+    "agentPrompts": [
+      "Check active cases and preservation deadlines and identify missing legal evidence.",
+      "Reconcile case recovery and legal costs by currency, then prepare a summary by case."
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-office-legal-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-office-legal-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-office-legal.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "name": "Drafts",
+  "description": "Editable channel drafts (listing copy / ad angle / customer reply) tied to an approved action, kept behind a review gate until approved.",
+  "position": 2,
+  "fields": [
+    {
+      "slug": "draft-id",
+      "name": "Draft ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "ref",
+      "name": "Ref",
+      "type": "number",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "channel",
+      "name": "Channel",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Body",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "edited-body",
+      "name": "Edited body",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "risk",
+      "name": "Risk (JSON array)",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "linked-action-id",
+      "name": "Linked action ID",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "decision-verdict",
+      "name": "Decision verdict",
+      "type": "text",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "decision-comment",
+      "name": "Decision comment",
+      "type": "longtext",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "decided-at",
+      "name": "Decided at",
+      "type": "text",
+      "required": false,
+      "position": 11,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts":   [
+    {
+      "key": "draft-channel-copy",
+      "label": "Draft channel copy for an approved action",
+      "body": "{target}\n\nRead the `vika-ecommerce-intel` skill in this folder and follow its workflow, then draft the listing copy, ad angle, or customer reply for the approved action I name, tied to it, and leave it behind the review gate \u2014 never publish or send it yourself."
+    },
+    {
+      "key": "revise-draft",
+      "label": "Revise a draft after feedback",
+      "body": "{target}\n\nRead the `vika-ecommerce-intel` skill in this folder and follow its workflow, then revise the named draft per my feedback, writing the revision as edited-body on the same record, and leave it for another review pass."
+    },
+    {
+      "key": "drafts-ready-to-ship",
+      "label": "What drafts are ready to ship?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-ecommerce-intel` skill in this folder, then list the approved drafts by channel (listing copy / ad angle / customer reply) that are ready for handoff."
+    }
+  ]
+}

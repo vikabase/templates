@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika Lesson"
+  short_description: "Local lesson-plan drafting and compliance desk"
+  default_prompt: "Use $vika-lesson to open my lesson-plan desk and review the plans awaiting approval."

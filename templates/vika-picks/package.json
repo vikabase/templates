@@ -1,0 +1,19 @@
+{
+  "name": "vika-picks",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Picks VikaBase Cloud skill and trusted trend-ingest/margin-compute/decision-execution scripts.",
+  "scripts": {
+    "ingest-trends": "node scripts/ingest_trends.mjs",
+    "compute-margins": "node scripts/compute_margins.mjs",
+    "execute-decisions": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-picks-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

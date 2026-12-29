@@ -1,0 +1,68 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-picks",
+  "displayName": {
+    "en": "Vika Picks",
+    "zh-CN": "Vika 选品台"
+  },
+  "description": {
+    "en": "Product-research desk: trend sweeps, margin cards, competition reads, and a develop, watch or drop call on every candidate",
+    "zh-CN": "选品研究台：趋势扫描、利润测算卡、竞品分析，每个候选品都定下开发、观察或放弃。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "ecommerce",
+    "risk:local-write",
+    "industry:ecommerce",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "ecommerce",
+    "schemaVersion": 1,
+    "airapp": "vika-picks-app",
+    "tags": [
+      "ecommerce",
+      "risk:local-write",
+      "industry:ecommerce",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/candidates.webp",
+      "assets/screenshots/decisions.webp",
+      "assets/screenshots/detail.webp",
+      "assets/screenshots/overview.webp"
+    ],
+    "video": "assets/recordings/vika-picks-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/candidates-zh-CN.webp",
+          "assets/screenshots/decisions-zh-CN.webp",
+          "assets/screenshots/detail-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Candidates and flag what needs my attention.",
+      "Sweep this week's trend sources and file the candidates that clear our margin floor."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-picks-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-picks-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-picks.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

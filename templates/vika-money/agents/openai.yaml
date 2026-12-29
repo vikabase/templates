@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika Money"
+  short_description: "VikaBase-backed ledger for money accounts"
+  default_prompt: "Use $vika-money to open my money ledger AirApp and review total cashflow."

@@ -1,0 +1,106 @@
+{
+  "name": "Research Questions",
+  "description": "Research questions moving through brief_needs_review -> researching -> report_ready -> closed",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "ask-question",
+      "label": "Queue a new research question",
+      "body": "{target}\n\nRead the `vika-radar` skill in this folder and follow its workflow, then queue the research question I ask and draft a brief for it (scope, planned sources, depth, expected deliverable) for my approval before any research runs."
+    },
+    {
+      "key": "research-status",
+      "label": "Where is my research pipeline at?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-radar` skill in this folder, then show me every research question and its stage — brief_needs_review, researching, report_ready, or closed."
+    },
+    {
+      "key": "add-followup",
+      "label": "Ask a follow-up on a finished report",
+      "body": "{target}\n\nRead the `vika-radar` skill in this folder and follow its workflow, then append the follow-up question I ask onto the report_ready question I name, so it can start another research round."
+    }
+  ],
+  "fields": [
+    {
+      "slug": "question-id",
+      "name": "Question ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "question",
+      "name": "Question",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "asked-at",
+      "name": "Asked at",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "depth",
+      "name": "Depth",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "cost-note",
+      "name": "Cost note",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "brief-id",
+      "name": "Brief ID",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "report-id",
+      "name": "Report ID",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "confidence",
+      "name": "Confidence",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "followups",
+      "name": "Follow-ups",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": []
+}

@@ -1,0 +1,720 @@
+@layer list-detail {
+  /* Bulk decisions sit in the toolbar row while messages are checked. */
+  .bulk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bulk-selected {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 620;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+
+  .bulk-actions button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .bulk-more {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 620;
+    margin-left: 2px;
+    white-space: nowrap;
+  }
+
+  .bulk-more select {
+    height: 32px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    padding: 0 30px 0 10px;
+    font: inherit;
+    font-weight: 650;
+  }
+
+  .load-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 10px 12px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .review-ref {
+    flex: 0 0 auto;
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    background: var(--accent-wash);
+    color: var(--accent-text);
+    padding: 1px 6px;
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    font-weight: 650;
+  }
+
+  .detail-review-ref {
+    display: inline-flex;
+    font-size: var(--text-sm);
+  }
+
+  .badge {
+    display: inline-block;
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 1px 6px;
+    font-size: var(--text-xs);
+    line-height: 1.55;
+    font-weight: 520;
+  }
+
+  .badge.prepared {
+    border-color: var(--line);
+    color: var(--ink-soft);
+  }
+
+  .badge.needs_review,
+  .badge.draft_requested {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .badge.marketing,
+  .badge.system {
+    border-color: var(--line);
+    background: var(--surface-soft);
+  }
+
+  .badge.money,
+  .badge.security {
+    border-color: color-mix(in srgb, var(--danger) 38%, var(--surface));
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  .badge.course {
+    border-color: color-mix(in srgb, var(--warning) 38%, var(--surface));
+    color: var(--warning);
+  }
+
+  .badge.safe_cleanup {
+    color: var(--ok);
+  }
+
+  .badge.executed,
+  .badge.done {
+    border-color: color-mix(in srgb, var(--positive) 38%, var(--surface));
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .badge.blocked {
+    border-color: color-mix(in srgb, var(--danger) 38%, var(--surface));
+    color: var(--danger);
+  }
+
+  .badge.review {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .detail-title {
+    font-size: var(--text-xl);
+    line-height: 1.25;
+    font-weight: 680;
+    margin: 4px 0 6px;
+    letter-spacing: 0;
+  }
+
+  .detail-summary {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: var(--text-md);
+    line-height: 1.5;
+  }
+
+  .detail-bar-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .detail-meta {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 7px 12px;
+    color: var(--muted);
+    font-size: var(--text-base);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+
+  .detail-meta strong {
+    color: var(--text);
+  }
+
+  .review-advice {
+    margin-top: 14px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    padding: 12px;
+  }
+
+  .review-advice-title {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent-text);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .review-advice dl {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 7px 12px;
+    margin: 0;
+  }
+
+  .review-advice dt {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    font-weight: 650;
+  }
+
+  .review-advice dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: 1.45;
+  }
+
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 14px 0 16px;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+
+  .action-cluster {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .detail-primary-action {
+    min-width: 132px;
+    padding-inline: 13px;
+  }
+
+  .detail-more-action {
+    min-width: 0;
+    padding-inline: 10px;
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .detail-more-action:disabled {
+    color: var(--muted);
+  }
+
+  .detail-action-menu {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    z-index: 25;
+    display: none;
+    min-width: 190px;
+    padding: 6px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+
+  .detail-action-menu.is-open {
+    display: grid;
+    gap: 2px;
+  }
+
+  .detail-action-menu button {
+    width: 100%;
+    justify-content: flex-start;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    box-shadow: none;
+    color: var(--text);
+    text-align: left;
+  }
+
+  .detail-action-menu button:hover,
+  .detail-action-menu button:focus-visible {
+    background: var(--panel-subtle);
+  }
+
+  .detail-action-separator {
+    display: block;
+    height: 1px;
+    margin: 4px 2px;
+    background: var(--line);
+  }
+
+  .section-title {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-weight: 650;
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .body-box,
+  .draft-box {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--panel-subtle);
+    padding: 12px;
+    white-space: pre-wrap;
+    line-height: 1.48;
+    font-size: var(--text-md);
+    max-height: 340px;
+    overflow: auto;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+
+  .translated-body {
+    border-color: var(--accent-line);
+    background: var(--accent-wash);
+  }
+
+  .translation-empty {
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 10px 12px;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
+  .draft-box {
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+  }
+
+  .draft-box.is-hidden {
+    display: none;
+  }
+
+  .comment-box {
+    width: 100%;
+    min-height: 118px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--panel-subtle);
+    padding: 12px;
+    line-height: 1.48;
+    font-size: var(--text-md);
+    outline: none;
+  }
+
+  .comment-box:focus,
+  .draft-box:focus {
+    border-color: var(--accent-line);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--accent-focus);
+  }
+
+  .attachment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .attachment {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    background: var(--panel-subtle);
+    font-size: var(--text-base);
+  }
+
+  .attachment-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .attachment-head strong {
+    font-weight: 610;
+  }
+
+  .attachment-head a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .attachment-preview-image {
+    display: block;
+    max-width: 100%;
+    max-height: 420px;
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .attachment-preview-pdf,
+  .html-preview {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .attachment-preview-pdf {
+    height: 520px;
+    margin-top: 10px;
+  }
+
+  .html-preview {
+    height: 720px;
+    min-height: 180px;
+    max-height: 2000px;
+    overflow: auto;
+  }
+
+  .html-preview.is-clamped {
+    box-shadow: inset 0 -14px 18px -18px color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+
+  @media (max-width: 720px) {
+    .detail-title {
+      font-size: var(--text-lg);
+      overflow-wrap: anywhere;
+    }
+
+    .detail-meta {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding-bottom: 12px;
+    }
+
+    .detail-meta > div,
+    .review-advice dd,
+    .body-box,
+    .draft-box,
+    .comment-box {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-meta strong {
+      margin-top: 4px;
+    }
+
+    .review-advice {
+      padding: 10px;
+    }
+
+    .review-advice dl {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .detail-primary-action {
+      min-width: 0;
+    }
+
+    .body-box,
+    .draft-box,
+    .comment-box {
+      font-size: var(--text-base);
+      padding: 10px;
+    }
+
+    .attachment-preview-pdf {
+      height: 340px;
+    }
+
+    .html-preview {
+      height: 640px;
+    }
+  }
+
+  .detail-action-menu {
+    box-shadow: none;
+  }
+}
+
+/* ── Review queue on the shared ws- primitives ─────────────────────────────
+ * Unlayered on purpose: base-ui's "Record views" block is unlayered, so a
+ * layered rule here could never adjust it. Only class selectors that load
+ * after base-ui, and only the tunables and columns this queue needs. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* A queue reads sender and subject together, so the split list is wider than
+ * the scaffold's default and keeps the state column beside them. */
+body.ws-layout-split {
+  --ws-split-list: minmax(420px, 40%);
+}
+
+.message-table {
+  --ws-first-col: 34%;
+}
+
+.message-table th:nth-child(2) {
+  width: 16%;
+}
+
+.message-table th:nth-child(3) {
+  width: 17%;
+}
+
+.message-table th:nth-child(4),
+.message-table th:nth-child(5) {
+  width: 13%;
+}
+
+body.ws-layout-split .message-table th:first-child {
+  width: 54%;
+}
+
+body.ws-layout-split .message-table th:nth-child(2) {
+  width: 20%;
+}
+
+body.ws-layout-split .message-table th:nth-child(3) {
+  width: auto;
+}
+
+.row-subject {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.row-subject strong {
+  overflow: hidden;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-subject input {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.row-subject .review-ref {
+  flex: 0 0 auto;
+}
+
+.row-state .badge {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.ws-detail-bar a.button {
+  text-decoration: none;
+}
+
+.row-date {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+body.is-locked .message-table tbody tr,
+body.provider-unavailable .message-table tbody tr {
+  cursor: not-allowed;
+}
+
+.toolbar-search input {
+  width: 300px;
+  height: 34px;
+}
+
+.toolbar-search::after {
+  top: 21px;
+}
+
+.ws-detail-bar #detailActions:empty {
+  display: none;
+}
+
+/* Overview: a summary of the batch, linking into the queues. */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.overview-panel {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+}
+
+.overview-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.overview-panel-head h2 {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 650;
+}
+
+.overview-panel-head a {
+  color: var(--accent-text);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.overview-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--ease);
+}
+
+a.overview-row:hover {
+  background: var(--surface-hover);
+}
+
+.overview-row-main {
+  display: grid;
+  min-width: 0;
+}
+
+.overview-row-main strong,
+.overview-row-main small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overview-row-main strong {
+  font-size: var(--text-base);
+  font-weight: 560;
+}
+
+.overview-row-main small {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.overview-row-state {
+  flex: 0 0 auto;
+}
+
+.overview-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-base);
+}
+
+@media (max-width: 900px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .ws-overview .page-hero {
+    display: grid;
+    gap: 12px;
+  }
+
+  .ws-overview .page-hero h1 {
+    font-size: var(--text-2xl);
+  }
+
+  /* The phone top bar names the queue and its count. */
+  body.ws-has-mobile-bar .ws-view .ws-title {
+    display: none;
+  }
+
+  .ws-view .ws-actions,
+  .toolbar-search,
+  .toolbar-search input {
+    width: 100%;
+  }
+
+  /* A message on a phone is a page: no search row above it, and no "Open
+   * full page" because it already is one. */
+  body.ws-detail-open .ws-view .ws-toolbar,
+  #detailExpand {
+    display: none;
+  }
+
+  body.ws-layout-split .ws-list {
+    border-right: 0;
+  }
+
+  /* Subject and state only; the sender is the first line of the detail. */
+  .message-table :is(th, td):nth-child(2) {
+    display: none;
+  }
+
+  body.ws-layout-split .message-table th:first-child,
+  .message-table th:first-child {
+    width: 66%;
+  }
+
+  .bulk-actions button {
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+}

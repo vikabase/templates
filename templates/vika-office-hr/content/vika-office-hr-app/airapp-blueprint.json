@@ -1,0 +1,46 @@
+{
+  "app": {
+    "slug": "vika-office-hr"
+  },
+  "route": "package-first",
+  "binding": "runtime",
+  "workspace": {
+    "bases": [
+      {
+        "key": "employees",
+        "slug": "vika-office-hr-employees",
+        "read_limit": 50
+      },
+      {
+        "key": "labor-contracts",
+        "slug": "vika-office-hr-labor-contracts",
+        "read_limit": 50
+      },
+      {
+        "key": "salary-changes",
+        "slug": "vika-office-hr-salary-changes",
+        "read_limit": 50
+      },
+      {
+        "key": "payroll",
+        "slug": "vika-office-hr-payroll",
+        "read_limit": 50
+      }
+    ]
+  },
+  "dataBudgets": "One 50-row page per Base; one continuation page on explicit action. No unrequested background scans.",
+  "actions": [],
+  "onboarding": {
+    "version": 0,
+    "fields": [],
+    "rationale": "No integration or setup required; installed Bases are the workflow."
+  },
+  "ui": {
+    "detail_modes": {
+      "employees": "drawer",
+      "labor-contracts": "drawer",
+      "salary-changes": "drawer",
+      "payroll": "split"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "name": "Vika Local Model Lab",
+  "description": "VikaBase-backed control plane for curating training examples, queuing local Apple Silicon fine-tuning runs, comparing locked evaluations, and registering model adapters."
+}

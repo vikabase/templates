@@ -1,0 +1,19 @@
+{
+  "name": "vika-feedback",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Feedback VikaBase Cloud skill and trusted connector ingest/cluster/execute scripts.",
+  "scripts": {
+    "ingest": "node scripts/ingest_feedback.mjs",
+    "cluster": "node scripts/apply_clusters.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-feedback-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-local-model-lab",
+  "displayName": {
+    "en": "Vika Local Model Lab",
+    "zh-CN": "Vika 本地模型实验室"
+  },
+  "description": {
+    "en": "VikaBase-backed control plane for local Apple Silicon fine-tuning, locked evaluation, and LoRA adapter governance.",
+    "zh-CN": "基于 VikaBase 的控制面，管理本地 Apple Silicon 微调、锁定评测与 LoRA 适配器治理。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "platform",
+    "risk:local-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "platform",
+    "schemaVersion": 1,
+    "airapp": "vika-local-model-lab-app",
+    "tags": [
+      "platform",
+      "risk:local-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/dataset.webp",
+      "assets/screenshots/evaluations.webp",
+      "assets/screenshots/registry.webp"
+    ],
+    "video": "assets/recordings/vika-local-model-lab-intro.mp4",
+    "agentPrompts": [
+      "Open Vika Local Model Lab and show me which training examples are ready to export.",
+      "Prepare a reproducible local QLoRA run from the curated VikaBase dataset.",
+      "Compare the latest adapter with its untouched baseline on locked cases."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-local-model-lab-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-local-model-lab-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-local-model-lab.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

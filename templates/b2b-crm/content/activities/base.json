@@ -1,0 +1,156 @@
+{
+  "name": "Activities",
+  "description": "Calls, emails, meetings, notes, and next follow-up dates.",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "log-interaction",
+      "label": "Log a customer interaction",
+      "body": "{target}\n\nRead the `b2b-crm` skill in this folder and follow its workflow, then log the call, email, meeting, or note I describe with the canonical Company (and Contact or Deal, if given) relation and a factual summary. Do not claim an email was sent or a call occurred unless I told you it did."
+    },
+    {
+      "key": "schedule-follow-up",
+      "label": "Log an interaction and set the next follow-up",
+      "body": "{target}\n\nRead the `b2b-crm` skill in this folder and follow its workflow, then record the interaction I describe and set its Next Follow-Up Date to the date I give. Leave Next Follow-Up Date empty if I did not mention one."
+    },
+    {
+      "key": "review-follow-ups",
+      "label": "What follow-ups are due?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `b2b-crm` skill in this folder, then show me the activities with a Next Follow-Up Date, split into overdue and upcoming, stating when the summary covers only the loaded page."
+    }
+  ],
+  "fields": [
+    {
+      "slug": "activity-subject",
+      "name": "Activity Subject",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "company",
+      "name": "Company",
+      "type": "relation",
+      "required": true,
+      "position": 1,
+      "options": {
+        "multiple": false,
+        "targetBaseSlug": "companies"
+      }
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "type": "relation",
+      "required": false,
+      "position": 2,
+      "options": {
+        "multiple": false,
+        "targetBaseSlug": "contacts"
+      }
+    },
+    {
+      "slug": "activity-type",
+      "name": "Activity Type",
+      "type": "select",
+      "required": true,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "call",
+            "name": "Call"
+          },
+          {
+            "id": "email",
+            "name": "Email"
+          },
+          {
+            "id": "meeting",
+            "name": "Meeting"
+          },
+          {
+            "id": "note",
+            "name": "Note"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "activity-date",
+      "name": "Activity Date",
+      "type": "date",
+      "required": true,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "summary",
+      "name": "Summary",
+      "type": "longtext",
+      "required": true,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "next-follow-up-date",
+      "name": "Next Follow-Up Date",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "deal",
+      "name": "Deal",
+      "type": "relation",
+      "required": false,
+      "position": 7,
+      "options": {
+        "multiple": false,
+        "targetBaseSlug": "deals"
+      }
+    }
+  ],
+  "views": [
+    {
+      "slug": "follow-up-calendar",
+      "name": "Follow-Up Calendar",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "next-follow-up-date",
+            "operator": "not_empty"
+          }
+        ],
+        "sorts": []
+      }
+    },
+    {
+      "slug": "activity-timeline",
+      "name": "Activity Timeline",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "direction": "desc",
+            "fieldSlug": "activity-date"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "activity-subject",
+          "activity-type",
+          "company",
+          "contact",
+          "deal",
+          "activity-date",
+          "next-follow-up-date"
+        ]
+      }
+    }
+  ]
+}

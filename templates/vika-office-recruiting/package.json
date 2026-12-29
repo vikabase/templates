@@ -1,0 +1,10 @@
+{
+  "name": "vika-office-recruiting",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "npm --prefix content/vika-office-recruiting-app run typecheck",
+    "check": "node scripts/sync-content.mjs --check && npm --prefix content/vika-office-recruiting-app run check",
+    "sync": "node scripts/sync-content.mjs"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-product-hub",
+  "displayName": {
+    "en": "Vika Product Hub",
+    "zh-CN": "Vika 产品枢纽"
+  },
+  "description": {
+    "en": "Product and certification hub for export sellers: SKU master data, pricing, inventory, channel status (Amazon, Shopify, TikTok Shop, eBay), content readiness, compliance notes, lifecycle state, and a certificate expiry tracker (CE/FCC/RoHS/UN38.3/UKCA).",
+    "zh-CN": "面向出口卖家的产品与认证枢纽：SKU 主数据、定价、库存、渠道状态（Amazon、Shopify、TikTok Shop、eBay）、内容就绪度、合规备注、生命周期状态，以及认证到期追踪（CE/FCC/RoHS/UN38.3/UKCA）。"
+  },
+  "version": "0.5.6",
+  "license": "MIT",
+  "tags": [
+    "ecommerce",
+    "risk:local-write",
+    "industry:ecommerce",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "ecommerce",
+    "schemaVersion": 2,
+    "airapp": "vika-product-hub-app",
+    "tags": [
+      "ecommerce",
+      "risk:local-write",
+      "industry:ecommerce",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/products.webp",
+      "assets/screenshots/certificates.webp",
+      "assets/screenshots/review.webp",
+      "assets/screenshots/inventory.webp",
+      "assets/screenshots/channels.webp"
+    ],
+    "video": "assets/recordings/vika-product-hub-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/products-zh-CN.webp",
+          "assets/screenshots/certificates-zh-CN.webp",
+          "assets/screenshots/review-zh-CN.webp",
+          "assets/screenshots/inventory-zh-CN.webp",
+          "assets/screenshots/channels-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Import my product list from this Excel file, pictures included. Show me the preview first.",
+      "Show me which certificates are expiring soon or already expired.",
+      "Summarize the latest products and flag what needs my attention.",
+      "Which products are at stock risk or not ready to publish on a new channel?"
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-product-hub-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-product-hub-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-product-hub.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

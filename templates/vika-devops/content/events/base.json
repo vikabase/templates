@@ -1,0 +1,70 @@
+{
+  "name": "Events",
+  "description": "Append-only feed: check runs, incidents, expiry warnings, spend anomalies, action decisions",
+  "position": 5,
+  "fields": [
+    {
+      "slug": "event-id",
+      "name": "Event ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "at",
+      "name": "At",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "severity",
+      "name": "Severity",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "message",
+      "name": "Message",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "service-id",
+      "name": "Service ID",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts":   [
+    {
+      "key": "recent-activity",
+      "label": "What happened recently?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-devops` skill in this folder, then summarize the most recent check runs, incidents, expiry warnings, spend anomalies, and action decisions from the events feed."
+    },
+    {
+      "key": "service-history",
+      "label": "Show me the history for one service",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-devops` skill in this folder, then show me every event related to the service I name, newest first, so I can see its incident and check history."
+    }
+  ]
+}

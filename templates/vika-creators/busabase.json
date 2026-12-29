@@ -1,0 +1,66 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-creators",
+  "displayName": {
+    "en": "Vika Creators",
+    "zh-CN": "Vika 达人营销"
+  },
+  "description": {
+    "en": "Influencer/creator marketing command desk — discovery, outreach, briefs, contracts, and ROI",
+    "zh-CN": "达人/创作者营销指挥台——达人发掘、触达、简报、合同与投产比。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "marketing",
+    "risk:gated-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "marketing",
+    "schemaVersion": 1,
+    "airapp": "vika-creators-app",
+    "tags": [
+      "marketing",
+      "risk:gated-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/creators.webp",
+      "assets/screenshots/outreach.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/roi.webp"
+    ],
+    "video": "assets/recordings/vika-creators-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/creators-zh-CN.webp",
+          "assets/screenshots/outreach-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/roi-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Creator Engagements and flag what needs my attention.",
+      "Find creators who fit our product and draft the first outreach for the top three."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-creators-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-creators-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-creators.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

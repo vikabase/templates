@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika DevOps"
+  short_description: "Ops desk for the product fleet"
+  default_prompt: "Use $vika-devops to open my ops desk, run the health and expiry checks, and review pending action cards."

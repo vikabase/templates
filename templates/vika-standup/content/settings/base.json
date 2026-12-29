@@ -1,0 +1,69 @@
+{
+  "name": "Settings",
+  "description": "Team profile: name, timezone, workdays, standup questions, digest style",
+  "position": 5,
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "Record ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "team-name",
+      "name": "Team name",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "team-timezone",
+      "name": "Team timezone",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "team-workdays",
+      "name": "Team workdays",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "digest-style",
+      "name": "Digest style",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "standup-questions",
+      "name": "Standup questions",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "team-config",
+      "label": "Show the team profile",
+      "body": "{target}\n\nRead the `vika-standup` skill in this folder, then show me the team profile — name, timezone, workdays, standup questions, and digest style.",
+      "intent": "read-only"
+    },
+    {
+      "key": "update-team-settings",
+      "label": "Update the team profile",
+      "body": "{target}\n\nRead the `vika-standup` skill in this folder and follow its workflow, then update the team profile or standup questions I describe, such as changing the workdays, digest style, or the standup questions themselves."
+    }
+  ]
+}

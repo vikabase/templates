@@ -1,0 +1,109 @@
+{
+  "name": "Drift Alerts",
+  "description": "Cross-channel off-brand usage flagged by the narrative-drift-monitor",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "open-drift-alerts",
+      "label": "What off-brand usage was flagged?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-brand` skill in this folder, then show me the open drift alerts: the offending usage versus the canonical guardrail, channel, and severity."
+    },
+    {
+      "key": "decide-drift-alert",
+      "label": "Record my decision on this drift alert",
+      "body": "{target}\n\nRead the `vika-brand` skill in this folder and follow its workflow, then write the verdict I give — resolve the fix or dismiss — directly onto the drift alert I name."
+    }
+  ],
+  "fields": [
+    {
+      "slug": "alert-id",
+      "name": "Alert ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "channel-id",
+      "name": "Channel",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "offending-usage",
+      "name": "Offending usage",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "guardrail-item-id",
+      "name": "Guardrail item ID",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "canonical-guidance",
+      "name": "Canonical guidance",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "severity",
+      "name": "Severity",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "detected-at",
+      "name": "Detected at",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "decision-note",
+      "name": "Decision note",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "decided-at",
+      "name": "Decided at",
+      "type": "text",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": []
+}

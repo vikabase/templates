@@ -1,0 +1,53 @@
+{
+  "name": "Settings",
+  "description": "Sanitized config summary (student profile, subjects, learning policy, practice defaults, export policy, no secrets) plus the two authored aggregate metrics that cannot be recomputed from the current record lists (mastery_score, questions_analyzed — an all-time history, not just currently open items). One row keyed by record-id/kind",
+  "position": 4,
+  "fields": [
+    {
+      "slug": "record-id",
+      "name": "Record ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "text",
+      "required": true,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "payload",
+      "name": "Payload (JSON object)",
+      "type": "longtext",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "Updated at",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "update-settings",
+      "label": "Update the learning policy and practice defaults",
+      "body": "{target}\n\nRead the `vika-homework-coach` skill in this folder and follow its workflow, then update the sanitized settings I specify — student profile, subjects, learning policy (such as hint_first), practice defaults, or export policy. Never store a secret or credential value here."
+    },
+    {
+      "key": "view-progress",
+      "label": "What's the current mastery progress?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-homework-coach` skill in this folder, then show me the current mastery score and all-time questions-analyzed count, along with the active learning policy and practice defaults."
+    }
+  ]
+}

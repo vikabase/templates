@@ -1,0 +1,68 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-expo-leads",
+  "displayName": {
+    "en": "Vika Expo Leads",
+    "zh-CN": "Vika 展会线索"
+  },
+  "description": {
+    "en": "Trade-show lead desk: capture booth leads, watch the follow-up SLA count down, and get a multilingual follow-up drafted for every lead",
+    "zh-CN": "展会线索台：记下展位线索，盯住跟进 SLA 倒计时，Agent 为每条线索起草多语言跟进。"
+  },
+  "version": "0.1.2",
+  "license": "MIT",
+  "tags": [
+    "sales-crm",
+    "industry:ecommerce",
+    "surface:whatsapp",
+    "surface:busabase",
+    "risk:gated-write"
+  ],
+  "template": {
+    "category": "sales-crm",
+    "schemaVersion": 1,
+    "airapp": "vika-expo-leads-app",
+    "tags": [
+      "sales-crm",
+      "industry:ecommerce",
+      "surface:whatsapp",
+      "surface:busabase",
+      "risk:gated-write"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/leads.webp",
+      "assets/screenshots/followups.webp"
+    ],
+    "video": "assets/recordings/vika-expo-leads-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/leads-zh-CN.webp",
+          "assets/screenshots/followups-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Show me which leads are about to blow past the 24-hour follow-up window.",
+      "Draft follow-ups in each lead's language for everyone I met at the booth today."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-expo-leads-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-expo-leads-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-expo-leads.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

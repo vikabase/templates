@@ -1,0 +1,21 @@
+{
+  "name": "vika-ads",
+  "private": true,
+  "type": "module",
+  "version": "0.1.1",
+  "description": "Vika Ads VikaBase Cloud skill and trusted report-ingest/checks/execute scripts.",
+  "scripts": {
+    "ingest": "node scripts/ingest_reports.mjs",
+    "checks": "node scripts/run_checks.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-ads-app check",
+    "check:bundle": "node scripts/sync-skill-runtime.mjs --check",
+    "test:installed": "node --test test/sample-records.test.mjs test/installed-skill.test.mjs"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

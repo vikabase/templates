@@ -1,0 +1,197 @@
+{
+  "name": "Changelog",
+  "description": "One row per merged change, in one plain sentence, written by whoever merged it.",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "log-change",
+      "label": {
+        "en": "Log a change I just merged",
+        "zh-CN": "记一条刚合并的变更"
+      },
+      "body": {
+        "en": "{target}\n\nRead the `vika-rnd` skill in this folder, then the `rnd-coder` skill, and follow them. Write one changelog row for the pull request I name: one plain sentence a non-engineer understands, the kind, product, linked task, merge date, link, and how it was verified. Check that the same link is not already logged.",
+        "zh-CN": "{target}\n\n先阅读本文件夹里的 `vika-rnd` Skill，再读 `rnd-coder` Skill，按它们的流程做。为我指定的 PR 写一条变更记录：一句非工程师也看得懂的话，类型、产品、关联任务、合并日期、链接和验证情况。先确认同一个链接没记过。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "backfill",
+      "label": {
+        "en": "Backfill merges that have no changelog entry",
+        "zh-CN": "从 git 补记漏写的合并"
+      },
+      "body": {
+        "en": "{target}\n\nRead the `vika-rnd` skill in this folder, then the `rnd-coder` skill, and follow them. Compare last week's merged pull requests in this repository with the changelog and add a row for each one that is missing, marking it as backfilled from git. Show me the list first.",
+        "zh-CN": "{target}\n\n先阅读本文件夹里的 `vika-rnd` Skill，再读 `rnd-coder` Skill，按它们的流程做。对比这个仓库上周合并的 PR 和变更记录，为每个漏记的合并补一条，并注明「从 git 补记」。写入前先给我看清单。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "release-notes",
+      "label": {
+        "en": "Draft release notes for a version",
+        "zh-CN": "生成某个版本的版本说明"
+      },
+      "body": {
+        "en": "{target}\n\nRead the `vika-rnd` skill in this folder, then the `rnd-pmo` skill, and follow them. Collect the changes for the product and version I name and write release notes in the Reports table as a draft, grouped into new, improved and fixed, in words users understand.",
+        "zh-CN": "{target}\n\n先阅读本文件夹里的 `vika-rnd` Skill，再读 `rnd-pmo` Skill，按它们的流程做。汇总我指定产品和版本的变更，在「周报与产出」表里写一份版本说明草稿，分「新功能 / 优化 / 修复」三组，用用户听得懂的话。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Change",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "feature",
+            "name": "Feature",
+            "color": "cyan"
+          },
+          {
+            "id": "fix",
+            "name": "Fix",
+            "color": "rose"
+          },
+          {
+            "id": "improvement",
+            "name": "Improvement",
+            "color": "emerald"
+          },
+          {
+            "id": "refactor",
+            "name": "Refactor",
+            "color": "slate"
+          },
+          {
+            "id": "docs",
+            "name": "Docs",
+            "color": "slate"
+          },
+          {
+            "id": "chore",
+            "name": "Chore",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "product",
+      "name": "Product",
+      "type": "relation",
+      "required": false,
+      "position": 2,
+      "options": {
+        "targetBaseSlug": "products",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "task",
+      "name": "Task",
+      "type": "relation",
+      "required": false,
+      "position": 3,
+      "options": {
+        "targetBaseSlug": "tasks",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "merged-on",
+      "name": "Merged on",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "version",
+      "name": "Version",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "pr-url",
+      "name": "Pull request or commit",
+      "type": "url",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "repo",
+      "name": "Repository",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "author",
+      "name": "Author",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "verification",
+      "name": "How it was verified",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "details",
+      "name": "Details",
+      "type": "longtext",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Merged changes, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "merged-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "kind",
+          "product",
+          "merged-on",
+          "version",
+          "author"
+        ]
+      }
+    }
+  ]
+}

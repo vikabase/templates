@@ -1,0 +1,19 @@
+{
+  "name": "vika-legal-casebase-ingest",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika Legal Casebase Ingest VikaBase App-in-Skill and trusted ingest/execute/export scripts.",
+  "scripts": {
+    "ingest": "node scripts/ingest_documents.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "export": "node scripts/export_case_records.mjs",
+    "app:check": "pnpm --dir content/vika-legal-casebase-ingest-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

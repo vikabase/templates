@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>B2B CRM</title>
+    <link rel="stylesheet" href="./base-ui.css">
+    <link rel="stylesheet" href="./styles.css?v=ws-layout-1">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">B2</div>
+          <div class="brand-copy"><strong id="brandName">B2B CRM</strong><span>Sales relationships</span></div>
+          <button class="icon-button panel-button" id="sidebarClose" type="button" aria-label="Collapse navigation" aria-expanded="true" title="Collapse navigation"><i data-lucide="panel-left-close"></i></button>
+        </div>
+        <section class="attention" aria-labelledby="attentionTitle">
+          <span class="eyebrow" id="attentionTitle"><i data-lucide="alarm-clock"></i>Follow-up attention</span>
+          <strong id="attentionValue">0</strong>
+          <span id="attentionCopy">due in the loaded window</span>
+          <span class="attention-pending" id="attentionPending">No requests awaiting review</span>
+        </section>
+        <nav class="main-nav" id="mainNav" aria-label="CRM navigation">
+          <button class="nav-item active" type="button" data-screen="overview"><span class="nav-label"><i data-lucide="layout-dashboard"></i><span>Overview</span></span><span class="nav-count" aria-hidden="true"></span></button>
+          <button class="nav-item" type="button" data-screen="directory"><span class="nav-label"><i data-lucide="book-user"></i><span>Directory</span></span><span class="nav-count" id="directoryNavCount">0</span></button>
+          <button class="nav-item" type="button" data-screen="pipeline"><span class="nav-label"><i data-lucide="chart-no-axes-column-increasing"></i><span>Pipeline</span></span><span class="nav-count" id="pipelineNavCount">0</span></button>
+          <button class="nav-item" type="button" data-screen="activities"><span class="nav-label"><i data-lucide="calendar-clock"></i><span>Activities</span></span><span class="nav-count" id="activitiesNavCount">0</span></button>
+        </nav>
+        <button class="settings-button" id="settingsOpen" type="button"><i data-lucide="settings"></i><span>Help &amp; Settings</span></button>
+      </aside>
+
+      <main class="main">
+        <header class="mobile-bar">
+          <button class="icon-button" id="sidebarOpen" type="button" aria-label="Open navigation" title="Open navigation"><i data-lucide="menu"></i></button>
+          <strong id="mobileTitle">Overview</strong>
+          <button class="icon-button" id="mobileSettings" type="button" aria-label="Open settings" title="Open settings"><i data-lucide="circle-help"></i></button>
+        </header>
+        <div class="state-message workspace-state" id="loadingState" role="status">Loading the configured CRM data window...</div>
+        <div class="state-message error workspace-state" id="errorState" role="alert" hidden></div>
+        <!-- Overview is the only page with a hero and a metrics band. -->
+        <section class="ws-overview overview-page" id="overviewPage" aria-label="Sales overview" hidden>
+          <header class="page-hero overview-hero">
+            <div><h1 id="overviewTitle">Sales Overview</h1><p id="overviewSummary">Your pipeline, relationship momentum, and follow-ups for today.</p></div>
+            <div class="page-actions">
+              <button class="secondary-button" id="overviewFollowUps" type="button"><i data-lucide="calendar-clock"></i><span>View Follow-Ups</span></button>
+              <button class="primary-button" id="overviewAddDeal" type="button"><i data-lucide="plus"></i><span>Add Deal</span></button>
+            </div>
+          </header>
+          <div class="overview-body" id="overviewBody"></div>
+        </section>
+        <!-- Record views: one toolbar row over a full-bleed table. -->
+        <section class="ws-view" id="viewPage" hidden>
+          <header class="ws-toolbar">
+            <div class="ws-title"><h1 id="viewTitle">Directory</h1><span class="ws-count" id="viewCount"></span></div>
+            <div class="ws-actions">
+              <div class="segmented" id="directoryTabs" aria-label="Directory type">
+                <button class="active" type="button" data-directory-tab="companies">Companies</button>
+                <button type="button" data-directory-tab="contacts">Contacts</button>
+              </div>
+              <label class="filter-control"><span id="filterLabel">Relationship</span><select id="recordFilter" aria-label="Filter records"></select><span class="select-chevron" aria-hidden="true"></span></label>
+              <label class="search"><span class="sr-only" id="searchLabel">Search companies</span><input id="searchInput" type="search" autocomplete="off" placeholder="Search companies"></label>
+              <button class="primary-button" id="addDealOpen" type="button" hidden><i data-lucide="plus"></i><span>Add Deal</span></button>
+            </div>
+          </header>
+          <div class="ws-workspace" id="workspaceContent">
+            <div class="ws-list" id="listPanel">
+              <table class="ws-table record-table" id="recordTable"><thead id="recordHead"></thead><tbody id="recordList"></tbody></table>
+              <div class="list-footer"><button class="load-more" id="loadMore" type="button" hidden>Load more</button></div>
+            </div>
+            <aside class="ws-detail" id="detailPanel" aria-label="Record details">
+              <div class="ws-detail-bar" id="detailBar">
+                <button class="secondary-button back-button" id="backButton" type="button"><i data-lucide="arrow-left"></i><span>Back to list</span></button>
+                <div class="detail-bar-actions">
+                  <a class="secondary-button" id="detailExpand" href="#/overview" hidden><span>Open full page</span></a>
+                  <button class="icon-button detail-close" id="detailClose" type="button" aria-label="Close details" title="Close details"><i data-lucide="x"></i></button>
+                </div>
+              </div>
+              <div class="ws-detail-empty" id="detailEmpty"></div>
+              <article class="detail-article" id="detailContent" hidden>
+                <header class="detail-header"><h2 id="detailTitle"></h2><div class="detail-actions" id="detailActions"><button class="secondary-button" id="stageChangeOpen" type="button" hidden><i data-lucide="pencil"></i><span>Change Stage</span></button><button class="primary-button" id="logActivityOpen" type="button" hidden><i data-lucide="plus"></i><span>Log Activity</span></button></div></header>
+                <div class="audit-line" id="auditLine"></div>
+                <div class="detail-fields" id="detailFields"></div>
+                <section class="related-section" id="relatedContactsSection" hidden><div class="section-heading"><h3>Contacts</h3><span id="relatedContactsCount"></span></div><div class="related-list" id="relatedContacts"></div></section>
+                <section class="related-section" id="relatedActivitiesSection" hidden><div class="section-heading"><h3>Recent activity</h3><span id="relatedActivitiesCount"></span></div><div class="related-list" id="relatedActivities"></div></section>
+              </article>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button class="icon-button sidebar-expand" id="sidebarExpand" type="button" aria-label="Expand navigation" aria-expanded="false" title="Expand navigation"><i data-lucide="panel-left-open"></i></button>
+    <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="Close navigation" hidden></button>
+
+    <div class="modal-backdrop" id="settingsModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <header class="modal-header"><div><span class="eyebrow">B2B CRM</span><h2 id="settingsTitle">Help &amp; Settings</h2></div><button class="icon-button" id="settingsClose" type="button" aria-label="Close settings" title="Close settings"><i data-lucide="x"></i></button></header>
+        <div class="settings-intro"><strong>Runtime and data access</strong><p>This AirApp reads only its configured CRM resources. New activities are proposed for review before becoming canonical.</p></div>
+        <div class="settings-grid" id="settingsGrid"></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="activityModal" hidden>
+      <section class="modal activity-modal" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle">
+        <header class="modal-header"><div><span class="eyebrow">B2B CRM</span><h2 id="activityModalTitle">Log Activity</h2></div><button class="icon-button" id="activityModalClose" type="button" aria-label="Close activity form" title="Close activity form"><i data-lucide="x"></i></button></header>
+        <form id="activityForm">
+          <div class="form-context" id="activityContext"></div>
+          <div class="form-grid" id="activityFields">
+            <label class="wide"><span>Activity Subject</span><input name="activity-subject" required maxlength="140"></label>
+            <label><span>Activity Type</span><select name="activity-type" required><option value="call">Call</option><option value="email">Email</option><option value="meeting">Meeting</option><option value="note">Note</option></select></label>
+            <label><span>Activity Date</span><input name="activity-date" type="date" required></label>
+            <label class="wide"><span>Summary</span><textarea name="summary" required rows="5" maxlength="1200"></textarea></label>
+            <label><span>Next Follow-Up Date</span><input name="next-follow-up-date" type="date"></label>
+          </div>
+          <section class="request-preview" id="requestPreview" hidden><span class="eyebrow">Review before saving</span><dl id="previewFields"></dl><p>Saving logs this activity. If you don't have write access here, it is sent for review instead.</p></section>
+          <div class="form-result" id="activityResult" role="status" hidden></div>
+          <footer class="modal-actions">
+            <button class="secondary-button" id="activityBack" type="button" hidden><i data-lucide="arrow-left"></i><span>Back</span></button>
+            <button class="secondary-button" id="activityCancel" type="button">Cancel</button>
+            <button class="primary-button" id="activityReview" type="button"><i data-lucide="eye"></i><span>Review</span></button>
+            <button class="primary-button" id="activitySubmit" type="button" hidden><i data-lucide="send"></i><span class="button-label">Save</span></button>
+          </footer>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="dealModal" hidden>
+      <section class="modal activity-modal" role="dialog" aria-modal="true" aria-labelledby="dealModalTitle">
+        <header class="modal-header"><div><span class="eyebrow">B2B CRM</span><h2 id="dealModalTitle">Add Deal</h2></div><button class="icon-button" id="dealModalClose" type="button" aria-label="Close deal form" title="Close deal form"><i data-lucide="x"></i></button></header>
+        <form id="dealForm">
+          <div class="form-grid" id="dealFields">
+            <label class="wide"><span>Deal Name</span><input name="deal-name" required maxlength="140"></label>
+            <label><span>Company</span><select name="company" required></select></label>
+            <label><span>Primary Contact</span><select name="primary-contact"><option value="">Not set</option></select></label>
+            <label><span>Amount</span><input name="amount" type="number" min="0" step="0.01" required></label>
+            <label><span>Currency</span><select name="currency" required><option value="usd">USD</option><option value="eur">EUR</option><option value="gbp">GBP</option></select></label>
+            <label><span>Stage</span><select name="stage" required><option value="qualification">Qualification</option><option value="discovery">Discovery</option><option value="proposal">Proposal</option><option value="negotiation">Negotiation</option><option value="closed-won">Closed Won</option><option value="closed-lost">Closed Lost</option></select></label>
+            <label><span>Expected Close Date</span><input name="expected-close-date" type="date"></label>
+            <label class="wide"><span>Next Step</span><textarea name="next-step" rows="3" maxlength="600"></textarea></label>
+            <label class="wide"><span>Notes</span><textarea name="notes" rows="3" maxlength="1200"></textarea></label>
+          </div>
+          <section class="request-preview" id="dealPreview" hidden><span class="eyebrow">Review before saving</span><dl id="dealPreviewFields"></dl><p>Saving adds this deal to the pipeline. If you don't have write access here, it is sent for review instead.</p></section>
+          <div class="form-result" id="dealResult" role="status" hidden></div>
+          <footer class="modal-actions"><button class="secondary-button" id="dealBack" type="button" hidden><i data-lucide="arrow-left"></i><span>Back</span></button><button class="secondary-button" id="dealCancel" type="button">Cancel</button><button class="primary-button" id="dealReview" type="button"><i data-lucide="eye"></i><span>Review</span></button><button class="primary-button" id="dealSubmit" type="button" hidden><i data-lucide="send"></i><span class="button-label">Save</span></button></footer>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="stageModal" hidden>
+      <section class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="stageModalTitle">
+        <header class="modal-header"><div><span class="eyebrow">B2B CRM</span><h2 id="stageModalTitle">Change Stage</h2></div><button class="icon-button" id="stageModalClose" type="button" aria-label="Close stage form" title="Close stage form"><i data-lucide="x"></i></button></header>
+        <form id="stageForm">
+          <div class="form-context" id="stageContext"></div>
+          <div class="form-grid single-column" id="stageFields">
+            <label class="stage-select-field">
+              <span id="stageSelectLabel">New Stage</span>
+              <input id="stageValue" name="stage" type="hidden" value="qualification">
+              <div class="stage-select" id="stageSelect">
+                <button class="stage-select-trigger" id="stageSelectTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="stageSelectMenu" aria-labelledby="stageSelectLabel stageSelectValue">
+                  <span id="stageSelectValue">Qualification</span>
+                  <span class="select-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="stage-select-menu" id="stageSelectMenu" role="listbox" aria-labelledby="stageSelectLabel" hidden>
+                  <button class="stage-select-option" type="button" role="option" data-value="qualification" aria-selected="true" tabindex="-1">Qualification</button>
+                  <button class="stage-select-option" type="button" role="option" data-value="discovery" aria-selected="false" tabindex="-1">Discovery</button>
+                  <button class="stage-select-option" type="button" role="option" data-value="proposal" aria-selected="false" tabindex="-1">Proposal</button>
+                  <button class="stage-select-option" type="button" role="option" data-value="negotiation" aria-selected="false" tabindex="-1">Negotiation</button>
+                  <button class="stage-select-option" type="button" role="option" data-value="closed-won" aria-selected="false" tabindex="-1">Closed Won</button>
+                  <button class="stage-select-option" type="button" role="option" data-value="closed-lost" aria-selected="false" tabindex="-1">Closed Lost</button>
+                </div>
+              </div>
+            </label>
+          </div>
+          <section class="request-preview" id="stagePreview" hidden><span class="eyebrow">Review before saving</span><dl id="stagePreviewFields"></dl><p>Saving moves the deal to the new stage. If you don't have write access here, it is sent for review instead.</p></section>
+          <div class="form-result" id="stageResult" role="status" hidden></div>
+          <footer class="modal-actions"><button class="secondary-button" id="stageBack" type="button" hidden><i data-lucide="arrow-left"></i><span>Back</span></button><button class="secondary-button" id="stageCancel" type="button">Cancel</button><button class="primary-button" id="stageReview" type="button"><i data-lucide="eye"></i><span>Review</span></button><button class="primary-button" id="stageSubmit" type="button" hidden><i data-lucide="send"></i><span class="button-label">Save</span></button></footer>
+        </form>
+      </section>
+    </div>
+    <script type="module" src="./js/app.js?v=ws-layout-1"></script>
+  </body>
+</html>

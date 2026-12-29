@@ -1,0 +1,78 @@
+{
+  "name": "Messages",
+  "description": "One row per message, joined onto its conversation by conversation-id",
+  "position": 2,
+  "fields": [
+    {
+      "slug": "message-id",
+      "name": "Message ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "conversation-id",
+      "name": "Conversation ID",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "direction",
+      "name": "Direction",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "sender",
+      "name": "Sender",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "text",
+      "name": "Text",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "sent-at",
+      "name": "Sent at",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "attachment",
+      "name": "Attachment",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    }
+  ],
+  "views": [],
+  "agentPrompts": [
+    {
+      "key": "conversation-history",
+      "label": "Show me this conversation's message history",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-messenger` skill in this folder, then show me the message history for the conversation I name, in order, with sender and timestamp."
+    },
+    {
+      "key": "summarize-thread",
+      "label": "Summarize what's been said in this thread",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-messenger` skill in this folder, then summarize what's been discussed in the conversation I name, including any open question the other side is waiting on."
+    }
+  ]
+}

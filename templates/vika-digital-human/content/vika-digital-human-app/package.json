@@ -1,0 +1,24 @@
+{
+  "name": "vika-digital-human-airapp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "build:sdk": "esbuild node_modules/vikabase-sdk/dist/index.js --bundle --format=esm --platform=browser --banner:js=\"// @ts-nocheck\" --outfile=app/vendor/vikabase-sdk.js && esbuild node_modules/vikabase-sdk/dist/airapp.js --bundle --format=esm --platform=browser --banner:js=\"// @ts-nocheck\" --outfile=app/vendor/vikabase-airapp.js && esbuild node_modules/vikabase-sdk/dist/airapp-gate.js --bundle --format=esm --platform=browser --banner:js=\"// @ts-nocheck\" --outfile=app/vendor/vikabase-airapp-gate.js && cp node_modules/vikabase-sdk/dist/airapp-gate.css app/vendor/vikabase-airapp-gate.css",
+    "check": "node scripts/check.mjs && node --test",
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.0.8",
+    "vikabase-sdk": "1.20.0",
+    "hono": "4.12.29"
+  },
+  "devDependencies": {
+    "esbuild-wasm": "0.28.1"
+  }
+}

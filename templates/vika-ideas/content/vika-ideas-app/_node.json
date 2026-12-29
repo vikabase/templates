@@ -1,0 +1,23 @@
+{
+  "type": "airapp",
+  "name": "Vika Ideas",
+  "description": "灵感库：左边是你的想法，右边是它被问清楚的过程和三份文档。",
+  "agentPrompts": [
+    {
+      "key": "capture-and-interrogate",
+      "label": "记一条新想法并开始追问",
+      "body": "{target}\n\n阅读这个文件夹里的 `vika-ideas` 技能并按照其流程执行，然后记下我这条新想法，接着像顾问一样一次问一个问题，把它往梯子上推——模糊的答案指出问题所在并只多追问一次，绝不替我编造数字或市场规模。"
+    },
+    {
+      "key": "ladder-status",
+      "label": "灵感库总览",
+      "intent": "read-only",
+      "body": "{target}\n\n阅读这个文件夹里的 `vika-ideas` 技能，然后总览整个灵感库——每条想法在哪一档、清晰度如何、还有几个问题没回答。"
+    },
+    {
+      "key": "handoff-to-build",
+      "label": "把已审阅的想法交给 Agent 构建应用",
+      "body": "{target}\n\n阅读这个文件夹里的 `vika-ideas` 技能及 references/build-handoff.md，先检查我指定灵感的正式 PRD、必填信息和追问。向我展示准确的文档版本与尚存疑问，确认后使用公开的 vikabase-app-creator 技能继续；先提出应用方案，未经我批准不要创建资源。若已开始交接，核对已有应用和待审请求后继续，保留 Ideas 数据；仍有阻断缺口就说明原因。"
+    }
+  ]
+}

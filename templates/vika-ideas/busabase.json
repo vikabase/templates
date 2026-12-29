@@ -1,0 +1,56 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-ideas",
+  "displayName": {
+    "en": "Vika Ideas",
+    "zh-CN": "Vika 创意库"
+  },
+  "description": {
+    "en": "An idea vault with a business consultant attached — interrogate a vague idea, then carry it through BRD, MRD, and PRD.",
+    "zh-CN": "自带商业顾问的创意库——先把模糊的点子问透，再一路推进到 BRD、MRD 和 PRD。"
+  },
+  "version": "0.2.7",
+  "license": "MIT",
+  "tags": [
+    "product-strategy",
+    "risk:gated-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "product-strategy",
+    "schemaVersion": 2,
+    "airapp": "vika-ideas-app",
+    "tags": [
+      "ideas",
+      "brd-mrd-prd",
+      "consultant"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/idea-detail.webp",
+      "assets/screenshots/questions.webp",
+      "assets/screenshots/documents.webp"
+    ],
+    "video": "assets/recordings/vika-ideas-intro.mp4",
+    "agentPrompts": [
+      "I have an idea but can't quite put it into words. Help me think it through.",
+      "Open the idea vault and show me which ideas are still waiting on my answers.",
+      "Take this idea all the way to a PRD, and ask me about anything that's missing first."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-ideas-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-ideas-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-ideas.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

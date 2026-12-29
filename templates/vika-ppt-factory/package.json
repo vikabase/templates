@@ -1,0 +1,19 @@
+{
+  "name": "vika-ppt-factory",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Vika PPT Factory VikaBase App-in-Skill and trusted generate/execute scripts.",
+  "scripts": {
+    "generate:pptx": "node scripts/generate_pptx.mjs",
+    "execute": "node scripts/execute_decisions.mjs",
+    "app:check": "pnpm --dir content/vika-ppt-factory-app check"
+  },
+  "dependencies": {
+    "vikabase-sdk": "1.20.0",
+    "pptxgenjs": "^3.12.0"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vika Email"
+  short_description: "VikaBase AirApp email review and inbox zero"
+  default_prompt: "Use $vika-email to propose an unread-email batch, publish it to the VikaBase AirApp for review, and execute only approved decisions."

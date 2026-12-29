@@ -1,0 +1,76 @@
+{
+  "format": "busabase-package@1",
+  "name": "vika-social",
+  "displayName": {
+    "en": "Vika Social",
+    "zh-CN": "Vika 社媒指挥台"
+  },
+  "description": {
+    "en": "Social media command desk: cross-platform monitoring plus an ECHO publishing desk",
+    "zh-CN": "社交媒体指挥台：跨平台监测，外加基于 ECHO 方法的发布工作台。"
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "tags": [
+    "marketing",
+    "risk:gated-write",
+    "surface:busabase"
+  ],
+  "template": {
+    "category": "marketing",
+    "schemaVersion": 1,
+    "airapp": "vika-social-app",
+    "tags": [
+      "marketing",
+      "risk:gated-write",
+      "surface:busabase"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/accounts.webp",
+      "assets/screenshots/calendar.webp",
+      "assets/screenshots/compose.webp",
+      "assets/screenshots/crisis.webp",
+      "assets/screenshots/detail.webp",
+      "assets/screenshots/engagement.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/shorts.webp",
+      "assets/screenshots/timeline.webp"
+    ],
+    "video": "assets/recordings/vika-social-intro.mp4",
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/accounts-zh-CN.webp",
+          "assets/screenshots/calendar-zh-CN.webp",
+          "assets/screenshots/compose-zh-CN.webp",
+          "assets/screenshots/crisis-zh-CN.webp",
+          "assets/screenshots/detail-zh-CN.webp",
+          "assets/screenshots/engagement-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/shorts-zh-CN.webp",
+          "assets/screenshots/timeline-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Summarize the latest Accounts and flag what needs my attention.",
+      "Show me what is scheduled this week and draft replies for anything that needs an urgent answer."
+    ],
+    "requires": {
+      "airapp": true
+    },
+    "videos": [
+      {
+        "src": "assets/recordings/vika-social-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/vika-social-intro-poster.jpg"
+      },
+      {
+        "src": "assets/recordings/vika-social.mp4",
+        "title": "Existing template demo"
+      }
+    ]
+  }
+}

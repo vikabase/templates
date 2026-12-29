@@ -1,0 +1,117 @@
+{
+  "name": "Inventory",
+  "description": "One row per product x warehouse: on-hand/available/reserved/inbound units, inbound ETA, days of cover, and stock-risk status.",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "stock-risk-overview",
+      "label": "Which products are at stock risk?",
+      "intent": "read-only",
+      "body": "{target}\n\nRead the `vika-product-hub` skill in this folder, then list the products at low-stock or stockout risk, with days of cover, on-hand/available units, and inbound ETA per warehouse."
+    },
+    {
+      "key": "record-inbound",
+      "label": "Record an inbound shipment",
+      "body": "{target}\n\nRead the `vika-product-hub` skill in this folder and follow its workflow, then update on-hand/available/reserved/inbound units and the inbound ETA for the product and warehouse I name, using the stock count I give you."
+    }
+  ],
+  "fields": [
+    {
+      "slug": "inventory-id",
+      "name": "Inventory ID",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "product-id",
+      "name": "Product ID",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "warehouse-id",
+      "name": "Warehouse ID",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "warehouse-name",
+      "name": "Warehouse name",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "on-hand",
+      "name": "On hand",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "available",
+      "name": "Available",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "reserved",
+      "name": "Reserved",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "inbound",
+      "name": "Inbound",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "inbound-eta",
+      "name": "Inbound ETA",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "days-cover",
+      "name": "Days cover",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "text",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "updated-at",
+      "name": "Updated at",
+      "type": "text",
+      "required": false,
+      "position": 11,
+      "options": {}
+    }
+  ],
+  "views": []
+}
